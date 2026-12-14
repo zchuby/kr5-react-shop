@@ -27,10 +27,10 @@ export default function ProductCard({ product, categoryTitle, bookings, slot }) 
 
       <img
         className="product-card__image"
-        src={product.image}
+        src={import.meta.env.BASE_URL + product.thumb}
         alt={product.title}
-        width="640"
-        height="427"
+        width="480"
+        height="320"
         loading="lazy"
       />
 

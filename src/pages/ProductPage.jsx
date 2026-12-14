@@ -90,7 +90,7 @@ export default function ProductPage() {
       <Link className="product-back" to="/catalog">← Назад в каталог</Link>
 
       <div className="product-page">
-        <img className="product-page__image" src={product.image} alt={product.title} width="640" height="427" />
+        <img className="product-page__image" src={import.meta.env.BASE_URL + product.image} alt={product.title} width="640" height="427" />
 
         <div className="product-page__info">
           <p className="product-card__category">{category ? category.title : product.category}</p>
