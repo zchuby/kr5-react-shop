@@ -8,7 +8,8 @@
     "area": 45,
     "rating": 4.8,
     "description": "Индустриальная атмосфера: бетонные стены, металлические конструкции, тёмная сторона для контента.",
-    "image": "images/zal-atom-640.jpg"
+    "image": "images/zal-atom-640.webp",
+    "thumb": "images/zal-atom-480.webp"
   },
   {
     "id": 2,
@@ -19,7 +20,8 @@
     "area": 50,
     "rating": 4.7,
     "description": "Лофт с фактурной кирпичной кладкой и панорамным окном, мягкий рассеянный свет.",
-    "image": "images/zal-beton-640.jpg"
+    "image": "images/zal-beton-640.webp",
+    "thumb": "images/zal-beton-480.webp"
   },
   {
     "id": 3,
@@ -30,7 +32,8 @@
     "area": 40,
     "rating": 4.9,
     "description": "Нежный интерьер в пастельных тонах, реквизит и аксессуары для женских портретов.",
-    "image": "images/zal-venera-640.jpg"
+    "image": "images/zal-venera-640.webp",
+    "thumb": "images/zal-venera-480.webp"
   },
   {
     "id": 4,
@@ -41,7 +44,8 @@
     "area": 55,
     "rating": 4.6,
     "description": "Белая коробка с циклорамой для предметной и каталожной съёмки.",
-    "image": "images/zal-albinos-640.jpg"
+    "image": "images/zal-albinos-640.webp",
+    "thumb": "images/zal-albinos-480.webp"
   },
   {
     "id": 5,
@@ -52,7 +56,8 @@
     "area": 60,
     "rating": 4.5,
     "description": "Городской стиль: неон, граффити, стеклянные перегородки и ночная атмосфера.",
-    "image": "images/zal-urban-640.jpg"
+    "image": "images/zal-urban-640.webp",
+    "thumb": "images/zal-urban-480.webp"
   },
   {
     "id": 6,
@@ -63,7 +68,8 @@
     "area": 48,
     "rating": 4.4,
     "description": "Минимализм, геометричные линии и белый циклорамный фон.",
-    "image": "images/zal-forma-640.jpg"
+    "image": "images/zal-forma-640.webp",
+    "thumb": "images/zal-forma-480.webp"
   },
   {
     "id": 7,
@@ -74,7 +80,8 @@
     "area": 20,
     "rating": 4.3,
     "description": "Компактный зал для предметки и портретов, свой реквизит.",
-    "image": "images/zal-mini-640.jpg"
+    "image": "images/zal-mini-640.webp",
+    "thumb": "images/zal-mini-480.webp"
   },
   {
     "id": 8,
@@ -85,7 +92,8 @@
     "area": 52,
     "rating": 4.6,
     "description": "Песочные тона, арки и рассеянный свет для lookbook-съёмок.",
-    "image": "images/zal-duna-640.jpg"
+    "image": "images/zal-duna-640.webp",
+    "thumb": "images/zal-duna-480.webp"
   },
   {
     "id": 9,
@@ -96,7 +104,8 @@
     "area": 70,
     "rating": 4.9,
     "description": "Циклорама и полный блэкаут — новый зал 2026 года.",
-    "image": "images/zal-muza-640.jpg"
+    "image": "images/zal-muza-640.webp",
+    "thumb": "images/zal-muza-480.webp"
   },
   {
     "id": 10,
@@ -107,7 +116,8 @@
     "area": 44,
     "rating": 4.7,
     "description": "Французское окно, кованая мебель и тёплая стилизация.",
-    "image": "images/zal-parizh-640.jpg"
+    "image": "images/zal-parizh-640.webp",
+    "thumb": "images/zal-parizh-480.webp"
   },
   {
     "id": 11,
@@ -118,6 +128,7 @@
     "area": 100,
     "rating": 4.8,
     "description": "Самый большой зал: циклорама 8 м и блэкаут 60%.",
-    "image": "images/zal-baldezh-640.jpg"
+    "image": "images/zal-baldezh-640.webp",
+    "thumb": "images/zal-baldezh-480.webp"
   }
 ]
