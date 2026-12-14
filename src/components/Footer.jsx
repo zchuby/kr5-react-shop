@@ -46,10 +46,7 @@ export default function Footer() {
         </div>
       </div>
       <div className="site-footer__bottom">
-        <p>
-          <img className="logo-icon logo-icon--small" src={import.meta.env.BASE_URL + 'favicon.svg'} alt="" width="18" height="18" />
-          &copy; 2026 — DECOTA. Все права защищены.
-        </p>
+        <p>&copy; 2026 — DECOTA. Все права защищены.</p>
       </div>
     </footer>
   );
