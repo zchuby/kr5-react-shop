@@ -481,6 +481,8 @@ a {
 }
 
 .product-card__actions {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
@@ -492,8 +494,16 @@ a {
   font-weight: 600;
 }
 
+.product-card__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: var(--radius);
+}
+
 .product-card__favorite {
   position: absolute;
+  z-index: 2;
   top: 20px;
   right: 20px;
   width: 36px;

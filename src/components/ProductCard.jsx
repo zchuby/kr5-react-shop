@@ -10,6 +10,11 @@ export default function ProductCard({ product, categoryTitle, bookings, slot }) 
 
   return (
     <article className="product-card">
+      {/* Вся карточка кликабельна: оверлей-ссылка поверх, а кнопки — выше по z-index */}
+      <Link className="product-card__overlay" to={'/catalog/' + product.id}>
+        <span className="visually-hidden">Открыть страницу зала {product.title}</span>
+      </Link>
+
       <button
         type="button"
         className={isFavorite ? 'product-card__favorite product-card__favorite--active' : 'product-card__favorite'}
