@@ -1,8 +1,18 @@
 // Главная страница SPA.
 
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { useState } from 'react';
 
 export default function HomePage() {
+  const [query, setQuery] = useState('');
+  const navigate = useNavigate();
+
+  function handleSearch(event) {
+    event.preventDefault();
+    const target = query.trim() ? '/catalog?query=' + encodeURIComponent(query.trim()) : '/catalog';
+    navigate(target);
+  }
+
   return (
     <main className="page">
       <section className="hero">
@@ -12,6 +22,20 @@ export default function HomePage() {
           «Мини» до просторного «Балдежа». Поиск, фильтры и бронирование работают
           как в настоящем приложении.
         </p>
+        <form className="hero-search" onSubmit={handleSearch} role="search">
+          <label className="field__label" htmlFor="hero-search-input">Поиск по залам</label>
+          <div className="hero-search__row">
+            <input
+              id="hero-search-input"
+              type="search"
+              value={query}
+              placeholder="Например: циклорама или блэкаут"
+              onChange={(event) => setQuery(event.target.value)}
+            />
+            <button className="button" type="submit">Найти</button>
+          </div>
+        </form>
+
         <div className="hero__actions">
           <Link className="button" to="/catalog">Смотреть каталог</Link>
           <Link className="button button--secondary" to="/order">Оставить заявку</Link>

@@ -1,16 +1,23 @@
 // Страница каталога: загрузка данных, поиск, фильтрация, сортировка.
 
 import { useEffect, useMemo, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { getProducts, CATEGORIES } from '../api/productsApi';
 import ProductList from '../components/ProductList';
 import CatalogControls from '../components/CatalogControls';
 import { filterByQuery, filterByCategory, sortProducts } from '../utils/productUtils';
 
 export default function CatalogPage() {
+  const [searchParams] = useSearchParams();
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const [controls, setControls] = useState({ query: '', category: 'all', sort: 'default' });
+  // Поисковый запрос можно передать через URL (?query=...), например с главной страницы.
+  const [controls, setControls] = useState(() => ({
+    query: searchParams.get('query') || '',
+    category: 'all',
+    sort: 'default'
+  }));
 
   useEffect(() => {
     let cancelled = false;

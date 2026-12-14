@@ -5,7 +5,11 @@ export function filterByQuery(products, query) {
   if (!q) {
     return products;
   }
-  return products.filter((product) => product.title.toLowerCase().includes(q));
+  return products.filter(
+    (product) =>
+      product.title.toLowerCase().includes(q) ||
+      (product.description || '').toLowerCase().includes(q)
+  );
 }
 
 export function filterByCategory(products, category) {

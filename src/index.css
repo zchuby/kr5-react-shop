@@ -121,6 +121,30 @@ a {
   border-radius: 12px;
 }
 
+.hero-search {
+  max-width: 480px;
+  margin-bottom: 24px;
+}
+
+.hero-search__row {
+  display: flex;
+  gap: 8px;
+}
+
+.hero-search input {
+  flex: 1;
+  padding: 10px 12px;
+  border: 1px solid #cccccc;
+  border-radius: 6px;
+  font: inherit;
+}
+
+@media (max-width: 480px) {
+  .hero-search__row {
+    flex-direction: column;
+  }
+}
+
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
