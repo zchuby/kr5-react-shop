@@ -1,0 +1,1 @@
+import{a as e,i as t}from"./index-Bs6V610T.js";var n=t();function r(){return(0,n.jsx)(`main`,{className:`page`,children:(0,n.jsxs)(`div`,{className:`state`,children:[(0,n.jsx)(`h1`,{children:`404`}),(0,n.jsx)(`p`,{children:`Такой страницы нет. Возможно, ссылка устарела.`}),(0,n.jsx)(e,{className:`button`,to:`/`,children:`На главную`})]})})}export{r as default};
