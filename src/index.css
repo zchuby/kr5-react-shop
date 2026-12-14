@@ -117,7 +117,8 @@ a {
   display: flex;
   flex-wrap: wrap;
   gap: 6px 18px;
-  margin: 0;
+  /* Меню идёт сразу за брендом слева, иконки уходят вправо */
+  margin: 0 auto 0 26px;
   padding: 0;
   list-style: none;
 }
