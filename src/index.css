@@ -1492,6 +1492,8 @@ body,
   font-weight: 600;
   font-size: 14px;
 }
+.chat-window[hidden] { display: none; }  /* без этого display:flex перебивает hidden */
+
 .chat__close {
   border: none;
   background: none;
