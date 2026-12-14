@@ -7,7 +7,9 @@ export default function Footer() {
     <footer className="site-footer">
       <div className="site-footer__inner">
         <div className="footer-col footer-col--brand">
-          <p className="footer-brand">DECOTA</p>
+          <p className="footer-brand">
+            <img className="logo-icon logo-icon--footer" src={import.meta.env.BASE_URL + 'favicon.svg'} alt="" width="28" height="28" />DECOTA
+          </p>
           <p className="footer-tagline">Женская одежда из приятных материалов. Кардиганы, свитеры, платья и топы.</p>
         </div>
 
@@ -44,7 +46,10 @@ export default function Footer() {
         </div>
       </div>
       <div className="site-footer__bottom">
-        <p>&copy; 2026 DECOTA — учебный проект. Чубий Зоя Витальевна, ЭФБО-07-25.</p>
+        <p>
+          <img className="logo-icon logo-icon--small" src={import.meta.env.BASE_URL + 'favicon.svg'} alt="" width="18" height="18" />
+          &copy; 2026 — DECOTA. Все права защищены.
+        </p>
       </div>
     </footer>
   );

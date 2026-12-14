@@ -20,7 +20,9 @@ export default function Header() {
   return (
     <header className="site-header">
       <div className="site-header__inner">
-        <Link to="/" className="site-header__logo">DECOTA</Link>
+        <Link to="/" className="site-header__logo">
+          <img className="logo-icon" src={import.meta.env.BASE_URL + 'favicon.svg'} alt="" width="28" height="28" />DECOTA
+        </Link>
 
         <div className="site-header__tools">
           <Link
