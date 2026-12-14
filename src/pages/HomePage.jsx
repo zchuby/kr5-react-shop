@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { getProducts, CATEGORIES } from '../api/productsApi';
 import { formatPrice } from '../utils/productUtils';
+import Marquee from '../components/Marquee';
 
 export default function HomePage() {
   const [hits, setHits] = useState([]);
@@ -14,6 +15,7 @@ export default function HomePage() {
 
   return (
     <main className="page">
+      <Marquee />
       <section className="hero">
         <p className="hero__kicker">Новая коллекция FW 26/27</p>
         <h1>Одежда, в которой хочется остаться</h1>

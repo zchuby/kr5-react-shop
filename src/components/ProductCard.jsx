@@ -4,11 +4,16 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import SizeModal from './SizeModal';
 import { useCart } from '../store/CartContext';
+import { useCompare } from '../store/CompareContext';
+import { useNotify } from '../store/NotifyContext';
 import { formatPrice } from '../utils/productUtils';
 
 export default function ProductCard({ product, categoryTitle }) {
   const { addToCart, favorites, toggleFavorite } = useCart();
+  const { list: compareList, toggle: toggleCompare } = useCompare();
+  const notify = useNotify();
   const isFavorite = favorites.includes(product.id);
+  const inCompare = compareList.includes(product.id);
   const [sizePicker, setSizePicker] = useState(null); // продукт, для которого выбираем размер
 
   return (
@@ -67,12 +72,23 @@ export default function ProductCard({ product, categoryTitle }) {
         >
           В корзину
         </button>
+        <button
+          type="button"
+          className={inCompare ? 'product-card__compare product-card__compare--active' : 'product-card__compare'}
+          aria-label={inCompare ? 'Убрать из сравнения' : 'Добавить к сравнению'}
+          onClick={() => toggleCompare(product.id)}
+        >
+          {inCompare ? '✓' : '⇄'}
+        </button>
       </div>
 
       <SizeModal
         product={sizePicker}
         onClose={() => setSizePicker(null)}
-        onConfirm={(id, size) => addToCart(id, size)}
+        onConfirm={(id, size) => {
+          addToCart(id, size);
+          notify.success('В корзину', product.title);
+        }}
       />
     </article>
   );

@@ -6,8 +6,12 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { CartProvider } from './store/CartContext';
 import { ThemeProvider } from './store/ThemeContext';
 import { UserProvider } from './store/UserContext';
+import { NotifyProvider } from './store/NotifyContext';
+import { CompareProvider } from './store/CompareContext';
 import Header from './components/Header';
 import Footer from './components/Footer';
+import ChatWidget from './components/ChatWidget';
+import CompareBar from './components/CompareBar';
 
 const HomePage = lazy(() => import('./pages/HomePage'));
 const CatalogPage = lazy(() => import('./pages/CatalogPage'));
@@ -16,6 +20,7 @@ const OrderPage = lazy(() => import('./pages/OrderPage'));
 const CartPage = lazy(() => import('./pages/CartPage'));
 const ProfilePage = lazy(() => import('./pages/ProfilePage'));
 const AboutPage = lazy(() => import('./pages/AboutPage'));
+const BlogPage = lazy(() => import('./pages/BlogPage'));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 
 function PageFallback() {
@@ -37,27 +42,34 @@ function PageFallback() {
 export default function App() {
   return (
     <ThemeProvider>
-      <CartProvider>
-        <UserProvider>
-          {/* basename учитывает base-путь сборки (GitHub Pages) */}
-          <BrowserRouter basename={import.meta.env.BASE_URL}>
-            <Header />
-            <Suspense fallback={<PageFallback />}>
-              <Routes>
-                <Route path="/" element={<HomePage />} />
-                <Route path="/catalog" element={<CatalogPage />} />
-                <Route path="/catalog/:productId" element={<ProductPage />} />
-                <Route path="/cart" element={<CartPage />} />
-                <Route path="/order" element={<OrderPage />} />
-                <Route path="/profile" element={<ProfilePage />} />
-                <Route path="/about" element={<AboutPage />} />
-                <Route path="*" element={<NotFoundPage />} />
-              </Routes>
-            </Suspense>
-            <Footer />
-          </BrowserRouter>
-        </UserProvider>
-      </CartProvider>
+      <NotifyProvider>
+        <CartProvider>
+          <CompareProvider>
+            <UserProvider>
+              {/* basename учитывает base-путь сборки (GitHub Pages) */}
+              <BrowserRouter basename={import.meta.env.BASE_URL}>
+                <Header />
+                <Suspense fallback={<PageFallback />}>
+                  <Routes>
+                    <Route path="/" element={<HomePage />} />
+                    <Route path="/catalog" element={<CatalogPage />} />
+                    <Route path="/catalog/:productId" element={<ProductPage />} />
+                    <Route path="/cart" element={<CartPage />} />
+                    <Route path="/order" element={<OrderPage />} />
+                    <Route path="/profile" element={<ProfilePage />} />
+                    <Route path="/about" element={<AboutPage />} />
+                    <Route path="/blog" element={<BlogPage />} />
+                    <Route path="*" element={<NotFoundPage />} />
+                  </Routes>
+                </Suspense>
+                <Footer />
+                <CompareBar />
+                <ChatWidget />
+              </BrowserRouter>
+            </UserProvider>
+          </CompareProvider>
+        </CartProvider>
+      </NotifyProvider>
     </ThemeProvider>
   );
 }

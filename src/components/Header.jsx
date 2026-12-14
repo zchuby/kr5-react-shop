@@ -1,4 +1,4 @@
-// Шапка: навигация, переключатель темы, счётчик корзины, личный кабинет.
+// Шапка: навигация, порядок иконок справа как в КР-4 — тема, избранное, корзина, профиль.
 
 import { Link, NavLink } from 'react-router-dom';
 import { useCart } from '../store/CartContext';
@@ -10,6 +10,7 @@ const links = [
   { to: '/catalog', title: 'Каталог' },
   { to: '/cart', title: 'Корзина' },
   { to: '/about', title: 'О нас' },
+  { to: '/blog', title: 'Блог' },
   { to: '/profile', title: 'Кабинет' }
 ];
 
@@ -26,14 +27,6 @@ export default function Header() {
         </Link>
 
         <div className="site-header__tools">
-          <Link
-            to="/catalog?favorites=1"
-            className="header-favorites"
-            title="Перейти в избранное"
-            aria-label={`Избранное: ${favorites.length} товаров`}
-          >
-            ★{favorites.length > 0 ? <span className="favorites-badge">{favorites.length}</span> : null}
-          </Link>
           <button
             type="button"
             className="theme-toggle"
@@ -42,6 +35,17 @@ export default function Header() {
           >
             {theme === 'dark' ? '☀️' : '🌙'}
           </button>
+          <Link
+            to="/catalog?favorites=1"
+            className="header-favorites"
+            title="Перейти в избранное"
+            aria-label={`Избранное: ${favorites.length} товаров`}
+          >
+            ★{favorites.length > 0 ? <span className="favorites-badge">{favorites.length}</span> : null}
+          </Link>
+          <Link to="/cart" className="header-cart" title="Корзина" aria-label={`Корзина: ${count} товаров`}>
+            🛒{count > 0 ? <span className="favorites-badge">{count}</span> : null}
+          </Link>
           <Link to="/profile" className="header-user" title="Личный кабинет">
             {user ? user.name.split(' ')[0] : 'Войти'}
           </Link>

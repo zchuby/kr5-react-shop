@@ -5,6 +5,8 @@ import { Link, useParams } from 'react-router-dom';
 import { getProductById, getProducts, CATEGORIES } from '../api/productsApi';
 import { formatPrice } from '../utils/productUtils';
 import { useCart } from '../store/CartContext';
+import { useCompare } from '../store/CompareContext';
+import { useNotify } from '../store/NotifyContext';
 import { ProductSkeleton } from '../components/ProductList';
 
 export default function ProductPage() {
@@ -15,6 +17,8 @@ export default function ProductPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const { addToCart, favorites, toggleFavorite } = useCart();
+  const { list: compareList, toggle: toggleCompare } = useCompare();
+  const notify = useNotify();
 
   useEffect(() => {
     let cancelled = false;
@@ -92,6 +96,7 @@ export default function ProductPage() {
 
   const category = CATEGORIES.find((item) => item.id === product.category);
   const isFavorite = favorites.includes(product.id);
+  const inCompare = compareList.includes(product.id);
 
   return (
     <main className="page">
@@ -155,7 +160,10 @@ export default function ProductPage() {
               type="button"
               className="button"
               disabled={!product.isAvailable}
-              onClick={() => addToCart(product.id, size)}
+              onClick={() => {
+                addToCart(product.id, size);
+                notify.success('В корзину', product.title);
+              }}
             >
               Добавить в корзину
             </button>
@@ -167,6 +175,14 @@ export default function ProductPage() {
               onClick={() => toggleFavorite(product.id)}
             >
               {isFavorite ? '★ В избранном' : '☆ В избранное'}
+            </button>
+            <button
+              type="button"
+              className={inCompare ? 'button button--secondary product-card__compare--active' : 'button button--secondary'}
+              aria-pressed={inCompare}
+              onClick={() => toggleCompare(product.id)}
+            >
+              {inCompare ? '✓ В сравнении' : '⇄ Сравнить'}
             </button>
           </div>
         </div>

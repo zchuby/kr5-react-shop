@@ -7,6 +7,7 @@ import ProductList from '../components/ProductList';
 import CatalogControls from '../components/CatalogControls';
 import { useCart } from '../store/CartContext';
 import { filterByQuery, filterByCategory, sortProducts } from '../utils/productUtils';
+import Marquee from '../components/Marquee';
 
 export default function CatalogPage() {
   const [searchParams] = useSearchParams();
@@ -69,6 +70,7 @@ export default function CatalogPage() {
 
   return (
     <main className="page">
+      <Marquee />
       <h1>Каталог</h1>
       <p className="page-lead">Женская одежда DECOTA. Цены — с учётом скидки.</p>
 
