@@ -13,7 +13,7 @@ export function ProductSkeleton() {
   );
 }
 
-export default function ProductList({ products, categories, loading }) {
+export default function ProductList({ products, categories, loading, bookings, slot }) {
   if (loading) {
     return (
       <div className="product-grid">
@@ -38,6 +38,8 @@ export default function ProductList({ products, categories, loading }) {
           key={product.id}
           product={product}
           categoryTitle={categoryTitle(categories, product.category)}
+          bookings={bookings}
+          slot={slot}
         />
       ))}
     </div>

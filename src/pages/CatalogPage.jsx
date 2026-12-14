@@ -2,21 +2,24 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { getProducts, CATEGORIES } from '../api/productsApi';
+import { getProducts, getBookings, CATEGORIES } from '../api/productsApi';
 import ProductList from '../components/ProductList';
 import CatalogControls from '../components/CatalogControls';
-import { filterByQuery, filterByCategory, sortProducts } from '../utils/productUtils';
+import { filterByQuery, filterByCategory, sortProducts, isHallFreeAt } from '../utils/productUtils';
 
 export default function CatalogPage() {
   const [searchParams] = useSearchParams();
   const [products, setProducts] = useState([]);
+  const [bookings, setBookings] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   // Поисковый запрос можно передать через URL (?query=...), например с главной страницы.
   const [controls, setControls] = useState(() => ({
     query: searchParams.get('query') || '',
     category: 'all',
-    sort: 'default'
+    sort: 'default',
+    date: '',
+    time: ''
   }));
 
   useEffect(() => {
@@ -26,9 +29,10 @@ export default function CatalogPage() {
       setLoading(true);
       setError(null);
       try {
-        const data = await getProducts();
+        const [data, schedule] = await Promise.all([getProducts(), getBookings().catch(() => [])]);
         if (!cancelled) {
           setProducts(data);
+          setBookings(schedule);
         }
       } catch (loadError) {
         if (!cancelled) {
@@ -45,10 +49,16 @@ export default function CatalogPage() {
     return () => { cancelled = true; };
   }, []);
 
+  // Фильтр доступности активен, когда выбраны И дата, И время.
+  const availabilityOn = Boolean(controls.date && controls.time);
+
   const visible = useMemo(() => {
-    const filtered = filterByCategory(filterByQuery(products, controls.query), controls.category);
+    let filtered = filterByCategory(filterByQuery(products, controls.query), controls.category);
+    if (availabilityOn) {
+      filtered = filtered.filter((product) => isHallFreeAt(product, bookings, controls.date, controls.time));
+    }
     return sortProducts(filtered, controls.sort);
-  }, [products, controls]);
+  }, [products, bookings, controls, availabilityOn]);
 
   return (
     <main className="page">
@@ -59,6 +69,8 @@ export default function CatalogPage() {
         query={controls.query}
         category={controls.category}
         sort={controls.sort}
+        date={controls.date}
+        time={controls.time}
         onChange={(patch) => setControls((prev) => ({ ...prev, ...patch }))}
       />
 
@@ -72,9 +84,13 @@ export default function CatalogPage() {
       ) : (
         <>
           <p className="catalog-count" role="status" aria-live="polite">
-            {loading ? 'Загружаем залы…' : 'Найдено залов: ' + visible.length}
+            {loading
+              ? 'Загружаем залы…'
+              : availabilityOn
+                ? 'Свободны на ' + controls.date + ' в ' + controls.time + ': ' + visible.length
+                : 'Найдено залов: ' + visible.length}
           </p>
-          <ProductList products={visible} categories={CATEGORIES} loading={loading} />
+          <ProductList products={visible} categories={CATEGORIES} loading={loading} bookings={bookings} slot={availabilityOn ? { date: controls.date, time: controls.time } : null} />
         </>
       )}
     </main>

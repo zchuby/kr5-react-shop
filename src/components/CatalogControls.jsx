@@ -1,8 +1,8 @@
 // Панель управления каталогом: поиск, фильтр по категории, сортировка.
 
-import { CATEGORIES } from '../api/productsApi';
+import { CATEGORIES, TIME_SLOTS } from '../api/productsApi';
 
-export default function CatalogControls({ query, category, sort, onChange }) {
+export default function CatalogControls({ query, category, sort, date, time, onChange }) {
   return (
     <form className="catalog-controls" onSubmit={(event) => event.preventDefault()}>
       <label className="field">
@@ -29,6 +29,40 @@ export default function CatalogControls({ query, category, sort, onChange }) {
           ))}
         </select>
       </label>
+
+      <div className="field field--availability">
+        <span className="field__label">Свободен на дату и время</span>
+        <div className="field__row">
+          <input
+            type="date"
+            name="date"
+            value={date}
+            min={new Date().toISOString().slice(0, 10)}
+            onChange={(event) => onChange({ date: event.target.value })}
+          />
+          <select
+            name="time"
+            value={time}
+            onChange={(event) => onChange({ time: event.target.value })}
+          >
+            <option value="">время</option>
+            {TIME_SLOTS.map((slot) => (
+              <option key={slot} value={slot}>{slot}</option>
+            ))}
+          </select>
+          {date || time ? (
+            <button
+              type="button"
+              className="field__reset"
+              aria-label="Сбросить дату и время"
+              onClick={() => onChange({ date: '', time: '' })}
+            >
+              ×
+            </button>
+          ) : null}
+        </div>
+        {date && !time ? <small className="field__hint">Выберите ещё и время</small> : null}
+      </div>
 
       <label className="field">
         <span className="field__label">Сортировка</span>

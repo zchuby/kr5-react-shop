@@ -2,9 +2,9 @@
 
 import { Link } from 'react-router-dom';
 import { useCart } from '../store/CartContext';
-import { formatPrice } from '../utils/productUtils';
+import { formatPrice, isHallFreeAt, busyRangeAt } from '../utils/productUtils';
 
-export default function ProductCard({ product, categoryTitle }) {
+export default function ProductCard({ product, categoryTitle, bookings, slot }) {
   const { addToCart, favorites, toggleFavorite } = useCart();
   const isFavorite = favorites.includes(product.id);
 
@@ -34,6 +34,8 @@ export default function ProductCard({ product, categoryTitle }) {
       <p className="product-card__description">{product.area} м² · {product.description}</p>
       <p className="product-card__price">{formatPrice(product.price)}/час</p>
 
+      {slot ? <Availability product={product} bookings={bookings} slot={slot} /> : null}
+
       <p className={product.isAvailable ? 'product-card__status product-card__status--in' : 'product-card__status'}>
         {product.isAvailable ? 'Свободен' : 'Занят'} · рейтинг {product.rating}
       </p>
@@ -43,12 +45,35 @@ export default function ProductCard({ product, categoryTitle }) {
         <button
           type="button"
           className="button button--secondary"
-          disabled={!product.isAvailable}
+          disabled={!product.isAvailable || (slot ? !isHallFreeAt(product, bookings, slot.date, slot.time) : false)}
           onClick={() => addToCart(product.id)}
         >
           В корзину
         </button>
       </div>
     </article>
+  );
+}
+
+// Подпись доступности зала в выбранный слот.
+function Availability({ product, bookings, slot }) {
+  const busy = busyRangeAt(product, bookings, slot.date, slot.time);
+
+  if (!product.isAvailable) {
+    return null;
+  }
+
+  if (busy) {
+    return (
+      <p className="product-card__status product-card__status--busy">
+        Занят {slot.date} с {busy.from} до {busy.to}
+      </p>
+    );
+  }
+
+  return (
+    <p className="product-card__status product-card__status--in">
+      Свободен {slot.date} в {slot.time}
+    </p>
   );
 }

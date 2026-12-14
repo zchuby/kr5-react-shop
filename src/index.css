@@ -232,6 +232,27 @@ a {
   font-weight: normal;
 }
 
+.field__row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.field__reset {
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: #fff;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.product-card__status--busy {
+  color: var(--color-danger);
+  font-weight: bold;
+}
+
 /* Панель каталога */
 .catalog-controls {
   display: flex;
