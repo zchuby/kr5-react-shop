@@ -4,6 +4,7 @@ import { Link, NavLink } from 'react-router-dom';
 import { useCart } from '../store/CartContext';
 import { useTheme } from '../store/ThemeContext';
 import { useUser } from '../store/UserContext';
+import { useCompare } from '../store/CompareContext';
 
 const links = [
   { to: '/', title: 'Главная', end: true },
@@ -17,6 +18,7 @@ export default function Header() {
   const { count, favorites } = useCart();
   const { theme, toggleTheme } = useTheme();
   const { user } = useUser();
+  const { list: compareList, openCompare } = useCompare();
 
   return (
     <header className="site-header">
@@ -61,6 +63,15 @@ export default function Header() {
           <Link to="/cart" className="header-cart" title="Корзина" aria-label={`Корзина: ${count} товаров`}>
             🛒{count > 0 ? <span className="favorites-badge">{count}</span> : null}
           </Link>
+          <button
+            type="button"
+            className="header-cart header-cart--compare"
+            title="Сравнение"
+            aria-label={`Сравнение: ${compareList.length} товаров`}
+            onClick={openCompare}
+          >
+            ⇄{compareList.length > 0 ? <span className="favorites-badge">{compareList.length}</span> : null}
+          </button>
           <Link to="/profile" className="header-user" title="Личный кабинет">
             {user ? user.name.split(' ')[0] : 'Войти'}
           </Link>

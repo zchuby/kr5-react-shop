@@ -20,6 +20,7 @@ const CompareContext = createContext(null);
 
 export function CompareProvider({ children }) {
   const [list, setList] = useState(readStorage);
+  const [dialogOpen, setDialogOpen] = useState(false);
   const notify = useNotify();
 
   useEffect(() => {
@@ -50,8 +51,21 @@ export function CompareProvider({ children }) {
       setList([]);
     }
 
-    return { list, toggle, clear, max: MAX };
-  }, [list, notify]);
+    // Открытие таблицы из шапки; пустое сравнение не открываем — подсказка тостом.
+    function openCompare() {
+      if (list.length === 0) {
+        notify.info('Сравнение', 'Отмечайте товары кнопкой ⇄ в каталоге');
+        return;
+      }
+      setDialogOpen(true);
+    }
+
+    function closeCompare() {
+      setDialogOpen(false);
+    }
+
+    return { list, toggle, clear, openCompare, closeCompare, dialogOpen, max: MAX };
+  }, [list, notify, dialogOpen]);
 
   return <CompareContext.Provider value={value}>{children}</CompareContext.Provider>;
 }

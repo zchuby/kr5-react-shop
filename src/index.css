@@ -1304,7 +1304,6 @@ body,
 .site-header,
 .site-footer,
 .product-card,
-.compare-bar,
 .compare-dialog,
 .chat-window,
 .faq__item,
@@ -1393,30 +1392,9 @@ body,
 .product-card__compare:hover { border-color: var(--color-accent); color: var(--color-accent); }
 .product-card__compare--active { color: var(--color-accent); border-color: var(--color-accent); }
 
-/* Плашка сравнения снизу */
-.compare-bar {
-  position: fixed;
-  left: 50%;
-  bottom: 18px;
-  transform: translateX(-50%);
-  z-index: 40;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 16px;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
-  background-color: var(--color-bg);
-  box-shadow: var(--shadow-md);
-  font-size: 14px;
-}
-.compare-bar span { font-weight: 600; }
-.compare-bar .button { padding: 6px 12px; font-size: 14px; }
+/* Кнопка сравнения в шапке — как корзина, но открывает таблицу */
+button.header-cart--compare { cursor: pointer; font: inherit; }
 
-/* На телефоне плашка уходит вверх — иначе кнопка «Очистить» прячется под чат */
-@media (max-width: 640px) {
-  .compare-bar { bottom: 84px; max-width: calc(100vw - 24px); flex-wrap: wrap; justify-content: center; }
-}
 
 
 /* Модальная таблица сравнения */

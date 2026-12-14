@@ -1,4 +1,4 @@
-// Плашка сравнения снизу экрана + модальная таблица характеристик (КР №5).
+// Таблица сравнения (КР №5): модальное окно, открывается кнопкой ⇄ в шапке.
 
 import { useEffect, useRef, useState } from 'react';
 import { useCompare } from '../store/CompareContext';
@@ -6,9 +6,8 @@ import { getProducts, CATEGORIES } from '../api/productsApi';
 import { formatPrice } from '../utils/productUtils';
 
 export default function CompareBar() {
-  const { list, clear } = useCompare();
+  const { list, clear, dialogOpen, closeCompare } = useCompare();
   const [products, setProducts] = useState([]);
-  const [open, setOpen] = useState(false);
   const dialogRef = useRef(null);
 
   // Товары догружаем лениво — только когда в сравнении что-то есть.
@@ -26,14 +25,14 @@ export default function CompareBar() {
   }, [list.length]);
 
   useEffect(() => {
-    if (open && dialogRef.current && !dialogRef.current.open) {
+    if (dialogOpen && dialogRef.current && !dialogRef.current.open) {
       dialogRef.current.showModal();
     }
-  }, [open]);
+  }, [dialogOpen]);
 
   function closeDialog() {
     dialogRef.current?.close();
-    setOpen(false);
+    closeCompare();
   }
 
   if (list.length === 0) {
@@ -55,57 +54,45 @@ export default function CompareBar() {
   ];
 
   return (
-    <>
-      <div className="compare-bar">
-        <span>⇄ Сравнение: {list.length}</span>
-        <button
-          type="button"
-          className="button"
-          onClick={() => setOpen(true)}
-        >
-          Сравнить
-        </button>
-        <button type="button" className="button button--secondary" onClick={clear}>Очистить</button>
+    <dialog
+      className="compare-dialog"
+      ref={dialogRef}
+      aria-label="Сравнение товаров"
+      onClose={closeCompare}
+      onClick={(event) => {
+        if (event.target === dialogRef.current) {
+          closeDialog();
+        }
+      }}
+    >
+      <button type="button" className="compare-dialog__close" aria-label="Закрыть" onClick={closeDialog}>×</button>
+      <h2>Сравнение товаров</h2>
+
+      <div className="compare-row compare-row--img">
+        <div className="compare-row__name">Фото</div>
+        {chosen.map((product) => (
+          <div key={product.id}>
+            <img
+              className="compare-row__img"
+              src={import.meta.env.BASE_URL + product.thumb}
+              alt={product.title}
+            />
+          </div>
+        ))}
       </div>
 
-      {open ? (
-        <dialog
-          className="compare-dialog"
-          ref={dialogRef}
-          aria-label="Сравнение товаров"
-          onClose={closeDialog}
-          onClick={(event) => {
-            if (event.target === dialogRef.current) {
-              closeDialog();
-            }
-          }}
-        >
-          <button type="button" className="compare-dialog__close" aria-label="Закрыть" onClick={closeDialog}>×</button>
-          <h2>Сравнение товаров</h2>
-
-          <div className="compare-row compare-row--img">
-            <div className="compare-row__name">Фото</div>
-            {chosen.map((product) => (
-              <div key={product.id}>
-                <img
-                  className="compare-row__img"
-                  src={import.meta.env.BASE_URL + product.thumb}
-                  alt={product.title}
-                />
-              </div>
-            ))}
-          </div>
-
-          {rows.map((row) => (
-            <div className="compare-row" key={row.name}>
-              <div className="compare-row__name">{row.name}</div>
-              {chosen.map((product) => (
-                <div key={product.id}>{row.value(product)}</div>
-              ))}
-            </div>
+      {rows.map((row) => (
+        <div className="compare-row" key={row.name}>
+          <div className="compare-row__name">{row.name}</div>
+          {chosen.map((product) => (
+            <div key={product.id}>{row.value(product)}</div>
           ))}
-        </dialog>
-      ) : null}
-    </>
+        </div>
+      ))}
+
+      <div className="order-form__actions">
+        <button type="button" className="button button--secondary" onClick={clear}>Очистить сравнение</button>
+      </div>
+    </dialog>
   );
 }
