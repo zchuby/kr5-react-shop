@@ -51,7 +51,7 @@ export default function OrderPage() {
     setTimeout(() => {
       const orderItems = rows.map((row) => ({
         id: row.id,
-        title: row.product.title,
+        title: row.product.title + ' (размер ' + (row.size || 'S') + ')',
         price: row.product.price,
         quantity: row.quantity
       }));

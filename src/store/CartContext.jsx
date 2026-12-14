@@ -34,26 +34,34 @@ export function CartProvider({ children }) {
   }, [favorites]);
 
   const value = useMemo(() => {
-    function addToCart(id) {
+    // Позиция корзины = товар + размер: один товар в разных размерах — разные строки.
+    function addToCart(id, size) {
+      const currentSize = size || 'S';
       setItems((prev) => {
-        const existing = prev.find((item) => item.id === id);
+        const existing = prev.find((item) => item.id === id && item.size === currentSize);
         if (existing) {
-          return prev.map((item) => (item.id === id ? { id, quantity: item.quantity + 1 } : item));
+          return prev.map((item) =>
+            item.id === id && item.size === currentSize
+              ? { id, size: currentSize, quantity: item.quantity + 1 }
+              : item
+          );
         }
-        return [...prev, { id, quantity: 1 }];
+        return [...prev, { id, size: currentSize, quantity: 1 }];
       });
     }
 
-    function setQuantity(id, quantity) {
+    function setQuantity(id, size, quantity) {
       if (quantity <= 0) {
-        removeFromCart(id);
+        removeFromCart(id, size);
         return;
       }
-      setItems((prev) => prev.map((item) => (item.id === id ? { id, quantity } : item)));
+      setItems((prev) =>
+        prev.map((item) => (item.id === id && item.size === size ? { id, size, quantity } : item))
+      );
     }
 
-    function removeFromCart(id) {
-      setItems((prev) => prev.filter((item) => item.id !== id));
+    function removeFromCart(id, size) {
+      setItems((prev) => prev.filter((item) => !(item.id === id && item.size === size)));
     }
 
     function clearCart() {

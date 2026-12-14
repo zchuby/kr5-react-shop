@@ -37,24 +37,29 @@ export default function CartPage() {
       ) : (
         <>
           {rows.map((row) => (
-            <div className="cart-item" key={row.id}>
-              <img
-                className="cart-item__image"
-                src={import.meta.env.BASE_URL + row.product.thumb}
-                alt={row.product.title}
-                width="96"
-                height="128"
-              />
+            <div className="cart-item" key={row.id + '-' + row.size}>
+              {/* Клик по фото или названию ведёт на страницу товара */}
+              <Link to={'/catalog/' + row.product.id} className="cart-item__link">
+                <img
+                  className="cart-item__image"
+                  src={import.meta.env.BASE_URL + row.product.thumb}
+                  alt={row.product.title}
+                  width="96"
+                  height="128"
+                />
+              </Link>
               <div className="cart-item__info">
-                <h3 className="cart-item__title">{row.product.title}</h3>
-                <p className="cart-item__vendor">арт. {row.product.vendor}</p>
+                <h3 className="cart-item__title">
+                  <Link to={'/catalog/' + row.product.id} className="cart-item__link">{row.product.title}</Link>
+                </h3>
+                <p className="cart-item__vendor">арт. {row.product.vendor} · размер {row.size}</p>
                 <p className="cart-item__price">
                   {formatPrice(row.product.price)} × {row.quantity} шт = {formatPrice(row.product.price * row.quantity)}
                 </p>
                 <div className="cart-item__controls">
-                  <button type="button" className="button button--secondary" onClick={() => cart.setQuantity(row.id, row.quantity - 1)}>−</button>
-                  <button type="button" className="button button--secondary" onClick={() => cart.setQuantity(row.id, row.quantity + 1)}>+</button>
-                  <button type="button" className="button" onClick={() => cart.removeFromCart(row.id)}>Удалить</button>
+                  <button type="button" className="button button--secondary" onClick={() => cart.setQuantity(row.id, row.size, row.quantity - 1)}>−</button>
+                  <button type="button" className="button button--secondary" onClick={() => cart.setQuantity(row.id, row.size, row.quantity + 1)}>+</button>
+                  <button type="button" className="button" onClick={() => cart.removeFromCart(row.id, row.size)}>Удалить</button>
                 </div>
               </div>
             </div>

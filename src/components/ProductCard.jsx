@@ -1,12 +1,15 @@
 // Карточка товара каталога DECOTA.
 
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import SizeModal from './SizeModal';
 import { useCart } from '../store/CartContext';
 import { formatPrice } from '../utils/productUtils';
 
 export default function ProductCard({ product, categoryTitle }) {
   const { addToCart, favorites, toggleFavorite } = useCart();
   const isFavorite = favorites.includes(product.id);
+  const [sizePicker, setSizePicker] = useState(null); // продукт, для которого выбираем размер
 
   return (
     <article className="product-card">
@@ -60,11 +63,17 @@ export default function ProductCard({ product, categoryTitle }) {
           type="button"
           className="button"
           disabled={!product.isAvailable}
-          onClick={() => addToCart(product.id)}
+          onClick={() => setSizePicker(product)}
         >
           В корзину
         </button>
       </div>
+
+      <SizeModal
+        product={sizePicker}
+        onClose={() => setSizePicker(null)}
+        onConfirm={(id, size) => addToCart(id, size)}
+      />
     </article>
   );
 }

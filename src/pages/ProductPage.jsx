@@ -155,7 +155,7 @@ export default function ProductPage() {
               type="button"
               className="button"
               disabled={!product.isAvailable}
-              onClick={() => addToCart(product.id)}
+              onClick={() => addToCart(product.id, size)}
             >
               Добавить в корзину
             </button>
