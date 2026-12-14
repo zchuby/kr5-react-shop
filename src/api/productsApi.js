@@ -1,0 +1,40 @@
+// API-слой проекта (КР №5).
+// Сейчас данные читаются из public/products.json через fetch —
+// при подключении backend достаточно заменить BASE_URL, не трогая компоненты.
+
+const BASE_URL = '/products.json';
+const DELAY_MS = 400;
+
+function delay(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+async function request() {
+  const response = await fetch(BASE_URL);
+
+  if (!response.ok) {
+    throw new Error('Не удалось загрузить список залов (HTTP ' + response.status + ')');
+  }
+
+  return response.json();
+}
+
+// Список товаров. Искусственная задержка имитирует сеть,
+// чтобы состояния загрузки были видны.
+export async function getProducts() {
+  await delay(DELAY_MS);
+  return request();
+}
+
+// Товар по id. На backend заменится на GET /products/:id.
+export async function getProductById(productId) {
+  const products = await getProducts();
+  const id = Number(productId);
+  return products.find((product) => product.id === id) || null;
+}
+
+export const CATEGORIES = [
+  { id: 'baumanskaya', title: 'Бауманская' },
+  { id: 'dmitrovskaya', title: 'Дмитровская' },
+  { id: 'preobrazhenskaya', title: 'Преображенская площадь' }
+];

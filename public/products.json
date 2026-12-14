@@ -1,0 +1,123 @@
+[
+  {
+    "id": 1,
+    "title": "Зал «Атом»",
+    "category": "baumanskaya",
+    "price": 2200,
+    "isAvailable": true,
+    "area": 45,
+    "rating": 4.8,
+    "description": "Индустриальная атмосфера: бетонные стены, металлические конструкции, тёмная сторона для контента.",
+    "image": "images/zal-atom-640.jpg"
+  },
+  {
+    "id": 2,
+    "title": "Зал «Бетон»",
+    "category": "baumanskaya",
+    "price": 2200,
+    "isAvailable": true,
+    "area": 50,
+    "rating": 4.7,
+    "description": "Лофт с фактурной кирпичной кладкой и панорамным окном, мягкий рассеянный свет.",
+    "image": "images/zal-beton-640.jpg"
+  },
+  {
+    "id": 3,
+    "title": "Зал «Венера»",
+    "category": "baumanskaya",
+    "price": 2000,
+    "isAvailable": false,
+    "area": 40,
+    "rating": 4.9,
+    "description": "Нежный интерьер в пастельных тонах, реквизит и аксессуары для женских портретов.",
+    "image": "images/zal-venera-640.jpg"
+  },
+  {
+    "id": 4,
+    "title": "Зал «Альбинос»",
+    "category": "baumanskaya",
+    "price": 2200,
+    "isAvailable": true,
+    "area": 55,
+    "rating": 4.6,
+    "description": "Белая коробка с циклорамой для предметной и каталожной съёмки.",
+    "image": "images/zal-albinos-640.jpg"
+  },
+  {
+    "id": 5,
+    "title": "Зал «Урбан»",
+    "category": "dmitrovskaya",
+    "price": 2200,
+    "isAvailable": true,
+    "area": 60,
+    "rating": 4.5,
+    "description": "Городской стиль: неон, граффити, стеклянные перегородки и ночная атмосфера.",
+    "image": "images/zal-urban-640.jpg"
+  },
+  {
+    "id": 6,
+    "title": "Зал «Форма»",
+    "category": "dmitrovskaya",
+    "price": 2000,
+    "isAvailable": true,
+    "area": 48,
+    "rating": 4.4,
+    "description": "Минимализм, геометричные линии и белый циклорамный фон.",
+    "image": "images/zal-forma-640.jpg"
+  },
+  {
+    "id": 7,
+    "title": "Зал «Мини»",
+    "category": "dmitrovskaya",
+    "price": 1000,
+    "isAvailable": true,
+    "area": 20,
+    "rating": 4.3,
+    "description": "Компактный зал для предметки и портретов, свой реквизит.",
+    "image": "images/zal-mini-640.jpg"
+  },
+  {
+    "id": 8,
+    "title": "Зал «Дюна»",
+    "category": "dmitrovskaya",
+    "price": 2200,
+    "isAvailable": false,
+    "area": 52,
+    "rating": 4.6,
+    "description": "Песочные тона, арки и рассеянный свет для lookbook-съёмок.",
+    "image": "images/zal-duna-640.jpg"
+  },
+  {
+    "id": 9,
+    "title": "Зал «Муза»",
+    "category": "dmitrovskaya",
+    "price": 2400,
+    "isAvailable": true,
+    "area": 70,
+    "rating": 4.9,
+    "description": "Циклорама и полный блэкаут — новый зал 2026 года.",
+    "image": "images/zal-muza-640.jpg"
+  },
+  {
+    "id": 10,
+    "title": "Зал «Париж»",
+    "category": "preobrazhenskaya",
+    "price": 2200,
+    "isAvailable": true,
+    "area": 44,
+    "rating": 4.7,
+    "description": "Французское окно, кованая мебель и тёплая стилизация.",
+    "image": "images/zal-parizh-640.jpg"
+  },
+  {
+    "id": 11,
+    "title": "Зал «Балдеж»",
+    "category": "preobrazhenskaya",
+    "price": 2800,
+    "isAvailable": true,
+    "area": 100,
+    "rating": 4.8,
+    "description": "Самый большой зал: циклорама 8 м и блэкаут 60%.",
+    "image": "images/zal-baldezh-640.jpg"
+  }
+]

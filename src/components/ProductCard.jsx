@@ -1,0 +1,54 @@
+// Карточка товара каталога.
+
+import { Link } from 'react-router-dom';
+import { useCart } from '../store/CartContext';
+import { formatPrice } from '../utils/productUtils';
+
+export default function ProductCard({ product, categoryTitle }) {
+  const { addToCart, favorites, toggleFavorite } = useCart();
+  const isFavorite = favorites.includes(product.id);
+
+  return (
+    <article className="product-card">
+      <button
+        type="button"
+        className={isFavorite ? 'product-card__favorite product-card__favorite--active' : 'product-card__favorite'}
+        aria-pressed={isFavorite}
+        aria-label={isFavorite ? 'Убрать из избранного' : 'Добавить в избранное'}
+        onClick={() => toggleFavorite(product.id)}
+      >
+        {isFavorite ? '★' : '☆'}
+      </button>
+
+      <img
+        className="product-card__image"
+        src={product.image}
+        alt={product.title}
+        width="640"
+        height="427"
+        loading="lazy"
+      />
+
+      <p className="product-card__category">{categoryTitle}</p>
+      <h3 className="product-card__title">{product.title}</h3>
+      <p className="product-card__description">{product.area} м² · {product.description}</p>
+      <p className="product-card__price">{formatPrice(product.price)}/час</p>
+
+      <p className={product.isAvailable ? 'product-card__status product-card__status--in' : 'product-card__status'}>
+        {product.isAvailable ? 'Свободен' : 'Занят'} · рейтинг {product.rating}
+      </p>
+
+      <div className="product-card__actions">
+        <Link className="product-card__link" to={'/catalog/' + product.id}>Подробнее</Link>
+        <button
+          type="button"
+          className="button button--secondary"
+          disabled={!product.isAvailable}
+          onClick={() => addToCart(product.id)}
+        >
+          В корзину
+        </button>
+      </div>
+    </article>
+  );
+}

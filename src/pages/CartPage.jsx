@@ -1,0 +1,103 @@
+// Корзина: часы, сумма, промокод, избранное (самостоятельные доработки КР №5).
+
+import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { getProducts } from '../api/productsApi';
+import { formatPrice } from '../utils/productUtils';
+import { useCart, PROMO } from '../store/CartContext';
+
+export default function CartPage() {
+  const [products, setProducts] = useState([]);
+  const [promoInput, setPromoInput] = useState('');
+  const cart = useCart();
+
+  useEffect(() => {
+    getProducts().then(setProducts).catch(() => setProducts([]));
+  }, []);
+
+  const rows = cart.items
+    .map((item) => ({ ...item, product: products.find((p) => p.id === item.id) }))
+    .filter((row) => row.product);
+
+  const subtotal = rows.reduce((sum, row) => sum + row.product.price * row.quantity, 0);
+  const discount = cart.promoValid ? Math.round(subtotal * PROMO.discount) : 0;
+  const total = subtotal - discount;
+
+  return (
+    <main className="page">
+      <h1>Корзина</h1>
+      <p className="page-lead">Количество часов можно менять прямо в корзине.</p>
+
+      {rows.length === 0 ? (
+        <div className="catalog-empty">
+          <h3>Корзина пуста</h3>
+          <p>Выберите зал в каталоге и нажмите «В корзину».</p>
+          <Link className="button" to="/catalog">Перейти в каталог</Link>
+        </div>
+      ) : (
+        <>
+          {rows.map((row) => (
+            <div className="cart-item" key={row.id}>
+              <h3 className="cart-item__title">{row.product.title}</h3>
+              <p className="cart-item__price">
+                {formatPrice(row.product.price)}/час × {row.quantity} ч = {formatPrice(row.product.price * row.quantity)}
+              </p>
+              <div className="cart-item__controls">
+                <button type="button" className="button button--secondary" onClick={() => cart.setQuantity(row.id, row.quantity - 1)}>−1 час</button>
+                <button type="button" className="button button--secondary" onClick={() => cart.setQuantity(row.id, row.quantity + 1)}>+1 час</button>
+                <button type="button" className="button" onClick={() => cart.removeFromCart(row.id)}>Убрать</button>
+              </div>
+            </div>
+          ))}
+
+          <div className="promo">
+            <label className="field">
+              <span className="field__label">Промокод</span>
+              <input
+                type="text"
+                value={promoInput}
+                placeholder={PROMO.code}
+                onChange={(event) => setPromoInput(event.target.value)}
+              />
+            </label>
+            <button type="button" className="button button--secondary" onClick={() => cart.applyPromo(promoInput)}>
+              Применить
+            </button>
+            {cart.promo ? (
+              cart.promoValid
+                ? <p className="field__hint promo__ok">Промокод применён: −10%</p>
+                : <p className="field__error" role="alert">Такого промокода нет</p>
+            ) : null}
+          </div>
+
+          <p className="cart-total">
+            {discount > 0 ? <s>{formatPrice(subtotal)}</s> : null}
+            {' '}Итого: {formatPrice(total)}
+          </p>
+
+          <div className="order-form__actions">
+            <Link className="button" to="/order">Перейти к заявке</Link>
+            <button type="button" className="button button--secondary" onClick={cart.clearCart}>Очистить корзину</button>
+          </div>
+        </>
+      )}
+
+      {cart.favorites.length > 0 ? (
+        <section className="section">
+          <h2>Избранное</h2>
+          <ul className="favorites-list">
+            {cart.favorites.map((id) => {
+              const product = products.find((p) => p.id === id);
+              return product ? (
+                <li key={id}>
+                  <Link to={'/catalog/' + id}>{product.title}</Link>
+                  <button type="button" className="link-button" onClick={() => cart.toggleFavorite(id)}>убрать</button>
+                </li>
+              ) : null;
+            })}
+          </ul>
+        </section>
+      ) : null}
+    </main>
+  );
+}
