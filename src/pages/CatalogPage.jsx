@@ -10,6 +10,11 @@ import { filterByQuery, filterByCategory, sortProducts } from '../utils/productU
 import Marquee from '../components/Marquee';
 
 export default function CatalogPage() {
+  // Заголовок вкладки, как у отдельных страниц КР-4.
+  useEffect(() => {
+    document.title = 'Каталог — DECOTA';
+  }, []);
+
   const [searchParams] = useSearchParams();
   const { favorites } = useCart();
   const [products, setProducts] = useState([]);

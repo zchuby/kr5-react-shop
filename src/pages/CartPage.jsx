@@ -7,6 +7,11 @@ import { formatPrice } from '../utils/productUtils';
 import { useCart, PROMO } from '../store/CartContext';
 
 export default function CartPage() {
+  // Заголовок вкладки, как у отдельных страниц КР-4.
+  useEffect(() => {
+    document.title = 'Корзина — DECOTA';
+  }, []);
+
   const [products, setProducts] = useState([]);
   const [promoInput, setPromoInput] = useState('');
   const cart = useCart();

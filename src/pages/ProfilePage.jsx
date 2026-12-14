@@ -59,6 +59,11 @@ function Login({ onLogin }) {
 }
 
 export default function ProfilePage() {
+  // Заголовок вкладки, как у отдельных страниц КР-4.
+  useEffect(() => {
+    document.title = 'Личный кабинет — DECOTA';
+  }, []);
+
   const { user, orders, login, logout } = useUser();
   const { favorites } = useCart();
   const [favoriteProducts, setFavoriteProducts] = useState([]);

@@ -1760,3 +1760,44 @@ button.header-cart--compare { cursor: pointer; font: inherit; }
 .to-top:hover {
   opacity: 0.9;
 }
+
+
+/* Страница контактов: две колонки зигзагом (как в КР-4) */
+.contacts-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.contacts__list { list-style: none; margin: 0 0 24px; padding: 0; }
+
+.contacts__item-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  font-size: 16px;
+}
+
+.contacts__item-text { margin: 0; font-size: 14px; line-height: 1.6; }
+
+.contacts-layout .section { margin-bottom: 24px; }
+.contacts-layout .section:last-child { margin-bottom: 0; }
+
+.contact-channels--grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(220px, max-content));
+  gap: 12px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+@media (max-width: 900px) {
+  .contacts-layout { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 560px) {
+  .contact-channels--grid { grid-template-columns: 1fr; }
+}

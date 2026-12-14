@@ -1,6 +1,7 @@
 // Блог «Модный приговор» (КР №5): журнальная вёрстка — главный материал
 // крупно, остальные сеткой; рубрики, serif-заголовки.
 
+import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 
 const POSTS = [
@@ -40,6 +41,11 @@ const POSTS = [
 ];
 
 export default function BlogPage() {
+  // Заголовок вкладки, как у отдельных страниц КР-4.
+  useEffect(() => {
+    document.title = 'Модный приговор — блог DECOTA';
+  }, []);
+
   return (
     <main className="page">
       <div className="blog-head">

@@ -25,7 +25,7 @@ export default function HomePage() {
         </p>
         <div className="hero__actions">
           <Link className="button" to="/catalog">Смотреть каталог</Link>
-          <Link className="button button--secondary" to="/profile">Личный кабинет</Link>
+          <Link className="button button--secondary" to="/contacts">Как заказать</Link>
         </div>
       </section>
 

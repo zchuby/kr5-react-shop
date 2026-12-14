@@ -56,6 +56,11 @@ export default function ProductPage() {
     return () => { cancelled = true; };
   }, [productId]);
 
+  // Заголовок вкладки — название товара, как в КР-4.
+  useEffect(() => {
+    document.title = product ? product.title + ' — DECOTA' : 'Товар — DECOTA';
+  }, [product]);
+
   if (loading) {
     return (
       <main className="page">

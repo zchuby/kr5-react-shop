@@ -1,5 +1,6 @@
 // Страница «О нас» (как в КР-4): бренд, ценности, FAQ, миссия, шоурум.
 
+import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 
 const FAQ = [
@@ -26,6 +27,11 @@ const FAQ = [
 ];
 
 export default function AboutPage() {
+  // Заголовок вкладки, как у отдельных страниц КР-4.
+  useEffect(() => {
+    document.title = 'О нас — DECOTA';
+  }, []);
+
   return (
     <main className="page">
       <h1>О нас</h1>

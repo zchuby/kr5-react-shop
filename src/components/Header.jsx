@@ -11,6 +11,7 @@ const links = [
   { to: '/catalog', title: 'Каталог' },
   { to: '/about', title: 'О нас' },
   { to: '/blog', title: 'Блог' },
+  { to: '/contacts', title: 'Контакты' },
   { to: '/profile', title: 'Кабинет' }
 ];
 

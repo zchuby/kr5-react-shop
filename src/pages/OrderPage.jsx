@@ -13,6 +13,11 @@ import { useUser } from '../store/UserContext';
 const EMPTY = { name: '', email: '', phone: '', city: '', address: '', comment: '', agreement: false };
 
 export default function OrderPage() {
+  // Заголовок вкладки, как у отдельных страниц КР-4.
+  useEffect(() => {
+    document.title = 'Оформление заказа — DECOTA';
+  }, []);
+
   const [products, setProducts] = useState([]);
   const [values, setValues] = useState(EMPTY);
   const [errors, setErrors] = useState({});
