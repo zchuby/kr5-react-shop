@@ -55,7 +55,10 @@ export default function CatalogPage() {
   const visible = useMemo(() => {
     let filtered = filterByCategory(filterByQuery(products, controls.query), controls.category);
     if (availabilityOn) {
-      filtered = filtered.filter((product) => isHallFreeAt(product, bookings, controls.date, controls.time));
+      // Недоступные залы (isAvailable: false) и залы с пересекающейся бронью отсекаются.
+      filtered = filtered.filter(
+        (product) => product.isAvailable && isHallFreeAt(product, bookings, controls.date, controls.time)
+      );
     }
     return sortProducts(filtered, controls.sort);
   }, [products, bookings, controls, availabilityOn]);
