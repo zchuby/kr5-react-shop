@@ -15,6 +15,7 @@ const ProductPage = lazy(() => import('./pages/ProductPage'));
 const OrderPage = lazy(() => import('./pages/OrderPage'));
 const CartPage = lazy(() => import('./pages/CartPage'));
 const ProfilePage = lazy(() => import('./pages/ProfilePage'));
+const AboutPage = lazy(() => import('./pages/AboutPage'));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 
 function PageFallback() {
@@ -49,6 +50,7 @@ export default function App() {
                 <Route path="/cart" element={<CartPage />} />
                 <Route path="/order" element={<OrderPage />} />
                 <Route path="/profile" element={<ProfilePage />} />
+                <Route path="/about" element={<AboutPage />} />
                 <Route path="*" element={<NotFoundPage />} />
               </Routes>
             </Suspense>

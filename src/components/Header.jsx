@@ -9,6 +9,7 @@ const links = [
   { to: '/', title: 'Главная', end: true },
   { to: '/catalog', title: 'Каталог' },
   { to: '/cart', title: 'Корзина' },
+  { to: '/about', title: 'О нас' },
   { to: '/profile', title: 'Кабинет' }
 ];
 
