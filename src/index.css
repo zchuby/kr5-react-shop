@@ -1413,6 +1413,12 @@ body,
 .compare-bar span { font-weight: 600; }
 .compare-bar .button { padding: 6px 12px; font-size: 14px; }
 
+/* На телефоне плашка уходит вверх — иначе кнопка «Очистить» прячется под чат */
+@media (max-width: 640px) {
+  .compare-bar { bottom: 84px; max-width: calc(100vw - 24px); flex-wrap: wrap; justify-content: center; }
+}
+
+
 /* Модальная таблица сравнения */
 .compare-dialog {
   width: min(96vw - 32px, 860px);
