@@ -568,3 +568,69 @@ a {
     gap: 0;
   }
 }
+
+/* Календарь занятости */
+.table-wrapper {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.calendar {
+  border-collapse: collapse;
+  min-width: 640px;
+}
+
+.calendar th,
+.calendar td {
+  padding: 4px 6px;
+  border: 1px solid var(--color-border);
+  text-align: center;
+  font-size: 13px;
+}
+
+.calendar thead th {
+  background-color: var(--color-surface);
+  font-weight: normal;
+  color: var(--color-muted);
+}
+
+.calendar tbody th {
+  font-weight: normal;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.calendar__cell {
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+  line-height: 22px;
+  border-radius: 4px;
+  font-weight: bold;
+}
+
+.calendar__cell--free {
+  background-color: var(--color-success-bg);
+  color: var(--color-success);
+}
+
+.calendar__cell--busy {
+  background-color: #fbe9ec;
+  color: var(--color-danger);
+}
+
+.calendar__legend {
+  display: flex;
+  align-items: center;
+  margin-top: 12px;
+  color: var(--color-muted);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}

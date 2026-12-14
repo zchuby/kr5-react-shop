@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { getProductById, CATEGORIES } from '../api/productsApi';
+import { getProductById, getBookings, CATEGORIES } from '../api/productsApi';
+import AvailabilityCalendar from '../components/AvailabilityCalendar';
 import { formatPrice } from '../utils/productUtils';
 import { useCart } from '../store/CartContext';
 import { ProductSkeleton } from '../components/ProductList';
@@ -10,6 +11,7 @@ import { ProductSkeleton } from '../components/ProductList';
 export default function ProductPage() {
   const { productId } = useParams();
   const [product, setProduct] = useState(null);
+  const [bookings, setBookings] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const { addToCart, favorites, toggleFavorite } = useCart();
@@ -21,10 +23,11 @@ export default function ProductPage() {
     setError(null);
     setProduct(null);
 
-    getProductById(productId)
-      .then((data) => {
+    Promise.all([getProductById(productId), getBookings().catch(() => [])])
+      .then(([data, schedule]) => {
         if (!cancelled) {
           setProduct(data);
+          setBookings(schedule);
         }
       })
       .catch((loadError) => {
@@ -132,6 +135,15 @@ export default function ProductPage() {
           </div>
         </div>
       </div>
+
+      {product.isAvailable ? (
+        <AvailabilityCalendar product={product} bookings={bookings} />
+      ) : (
+        <section className="section">
+          <h2>Календарь занятости</h2>
+          <p className="page-lead">Зал временно недоступен для бронирования.</p>
+        </section>
+      )}
     </main>
   );
 }
