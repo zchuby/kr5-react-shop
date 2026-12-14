@@ -67,10 +67,6 @@ a {
 
 .site-nav {
   display: flex;
-}
-
-.site-nav ul {
-  display: flex;
   flex-wrap: wrap;
   gap: 16px;
   margin: 0;
