@@ -1266,3 +1266,7 @@ a {
 
 .mission__text { margin: 0 0 10px; font-size: 18px; font-style: italic; max-width: 60ch; }
 .mission__author { color: var(--color-muted); font-size: 14px; }
+
+
+/* О нас: воздух и сетка шоурума */
+.about-page-spacer .section { margin-bottom: 48px; }

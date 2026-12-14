@@ -84,10 +84,25 @@ export default function AboutPage() {
 
       <section className="section">
         <h2>Шоурум</h2>
-        <p>
-          Приходите примерить одежду вживую: Москва, Нижний Кисельный переулок, 5, вход со двора,
-          2 этаж. Работаем Пн–Пт с 10:00 до 21:00, в субботу до 20:00, в воскресенье с 11:00 до 19:00.
-        </p>
+        <div className="about-grid">
+          <div className="about-grid__text">
+            <p>
+              Приходите примерить одежду вживую: Москва, Нижний Кисельный переулок, 5,
+              вход со двора, 2 этаж. В шоуруме представлены модели всего каталога,
+              администратор поможет с размерами и подберёт комплекты.
+            </p>
+            <ul className="features">
+              <li>примерка и консультация — бесплатно;</li>
+              <li>забрать онлайн-заказ можно в день оформления;</li>
+              <li>работаем Пн–Пт 10:00–21:00, Сб 10:00–20:00, Вс 11:00–19:00.</li>
+            </ul>
+          </div>
+          <div className="about-grid__cards">
+            <div className="stat"><b>7</b><span>категорий одежды</span></div>
+            <div className="stat"><b>XS–L</b><span>размерная сетка</span></div>
+            <div className="stat"><b>14 дней</b><span>на возврат</span></div>
+          </div>
+        </div>
         <div className="hero__actions">
           <Link className="button" to="/catalog">Перейти к покупкам</Link>
           <Link className="button button--secondary" to="/profile">Личный кабинет</Link>
