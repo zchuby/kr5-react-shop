@@ -76,6 +76,7 @@ export default function ProductCard({ product, categoryTitle }) {
           type="button"
           className={inCompare ? 'product-card__compare product-card__compare--active' : 'product-card__compare'}
           aria-label={inCompare ? 'Убрать из сравнения' : 'Добавить к сравнению'}
+          aria-pressed={inCompare}
           onClick={() => toggleCompare(product.id)}
         >
           {inCompare ? '✓' : '⇄'}

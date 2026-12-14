@@ -25,7 +25,7 @@ export default function Header() {
     <header className="site-header">
       <div className="site-header__inner">
         <Link to="/" className="site-header__logo">
-          <img className="logo-icon" src={import.meta.env.BASE_URL + 'favicon.svg'} alt="" width="28" height="28" />DECOTA
+          <img className="logo-icon" src={import.meta.env.BASE_URL + 'favicon.svg'} alt="Логотип DECOTA" width="28" height="28" />DECOTA
         </Link>
 
         <nav aria-label="Основная навигация">
@@ -50,6 +50,7 @@ export default function Header() {
             className="theme-toggle"
             onClick={toggleTheme}
             aria-label={theme === 'dark' ? 'Включить светлую тему' : 'Включить тёмную тему'}
+            aria-pressed={theme === 'dark'}
           >
             {theme === 'dark' ? '☀️' : '🌙'}
           </button>
@@ -69,6 +70,7 @@ export default function Header() {
             className="header-cart header-cart--compare"
             title="Сравнение"
             aria-label={`Сравнение: ${compareList.length} товаров`}
+            aria-haspopup="dialog"
             onClick={openCompare}
           >
             ⇄{compareList.length > 0 ? <span className="favorites-badge">{compareList.length}</span> : null}

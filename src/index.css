@@ -156,7 +156,10 @@ a {
 
 /* ===== Контент ===== */
 .page {
+  width: 100%;
   max-width: 1100px;
+  /* flex-item внутри #root: без фикс ширины раздувается бегущей строкой */
+  min-width: 0;
   margin: 0 auto;
   padding: 28px 20px 56px;
 }
@@ -417,19 +420,20 @@ a {
 /* ===== Сетка карточек ===== */
 .product-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  /* minmax(0, …) — иначе контент карточек раздувает колонки шире экрана */
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
 }
 
 @media (max-width: 900px) {
   .product-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 560px) {
   .product-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -443,13 +447,18 @@ a {
   border-radius: var(--radius);
   background-color: var(--color-bg);
   box-shadow: var(--shadow-sm);
-  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+  /* Вылет карточки при наведении; фоны — для плавной смены темы */
+  transition: transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1),
+              box-shadow 0.3s ease, border-color 0.45s ease,
+              background-color 0.45s ease, color 0.45s ease;
 }
 
+/* Вылет карточки при наведении курсора */
 .product-card:hover {
-  transform: translateY(-3px);
+  transform: translateY(-10px) scale(1.02);
   box-shadow: var(--shadow-md);
-  border-color: #cfd3da;
+  border-color: var(--color-accent);
+  z-index: 1;
 }
 
 .product-card__image {
@@ -1144,10 +1153,10 @@ a {
 }
 
 /* Сетка каталога DECOTA: 4 колонки */
-.product-grid { grid-template-columns: repeat(4, 1fr); }
-@media (max-width: 1000px) { .product-grid { grid-template-columns: repeat(3, 1fr); } }
-@media (max-width: 760px) { .product-grid { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 480px) { .product-grid { grid-template-columns: 1fr; } }
+.product-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1000px) { .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .product-grid { grid-template-columns: minmax(0, 1fr); } }
 
 /* Секция с фоном */
 .section--muted { background-color: var(--color-surface); border-radius: 16px; }
@@ -1303,7 +1312,6 @@ a {
 body,
 .site-header,
 .site-footer,
-.product-card,
 .compare-dialog,
 .chat-window,
 .faq__item,
@@ -1318,7 +1326,7 @@ body,
 }
 
 .product-grid .product-card {
-  animation: cardSlideIn 0.55s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  animation: cardSlideIn 0.55s cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
 }
 .product-grid .product-card:nth-child(2) { animation-delay: 0.07s; }
 .product-grid .product-card:nth-child(3) { animation-delay: 0.14s; }
@@ -1335,7 +1343,8 @@ body,
   color: var(--color-accent-contrast);
   font-weight: 600;
   white-space: nowrap;
-  margin: 0 -20px 18px;
+  /* без отрицательных margin: они раздували страницу на мобильных */
+  max-width: 100%;
 }
 .marquee__track {
   display: inline-flex;
@@ -1801,3 +1810,16 @@ button.header-cart--compare { cursor: pointer; font: inherit; }
 @media (max-width: 560px) {
   .contact-channels--grid { grid-template-columns: 1fr; }
 }
+
+
+/* Зум фото при вылете карточки */
+.product-card__image { transition: transform 0.35s ease; }
+.product-card:hover .product-card__image { transform: scale(1.04); }
+
+@media (prefers-reduced-motion: reduce) {
+  .product-card, .product-card__image { transition: none; }
+  .product-card:hover { transform: none; }
+}
+
+/* Кнопки карточки переносятся на узких экранах */
+.product-card__actions { flex-wrap: wrap; }
