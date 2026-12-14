@@ -13,7 +13,9 @@ import NotFoundPage from './pages/NotFoundPage';
 export default function App() {
   return (
     <CartProvider>
-      <BrowserRouter>
+      {/* basename учитывает base-путь сборки: на GitHub Pages маршруты
+          живут в подкаталоге /kr5-react-shop/, локально — в корне */}
+      <BrowserRouter basename={import.meta.env.BASE_URL}>
         <Header />
         <Routes>
           <Route path="/" element={<HomePage />} />
