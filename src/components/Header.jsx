@@ -13,7 +13,7 @@ const links = [
 ];
 
 export default function Header() {
-  const { count } = useCart();
+  const { count, favorites } = useCart();
   const { theme, toggleTheme } = useTheme();
   const { user } = useUser();
 
@@ -23,6 +23,14 @@ export default function Header() {
         <Link to="/" className="site-header__logo">DECOTA</Link>
 
         <div className="site-header__tools">
+          <Link
+            to="/catalog?favorites=1"
+            className="header-favorites"
+            title="Перейти в избранное"
+            aria-label={`Избранное: ${favorites.length} товаров`}
+          >
+            ★{favorites.length > 0 ? <span className="favorites-badge">{favorites.length}</span> : null}
+          </Link>
           <button
             type="button"
             className="theme-toggle"

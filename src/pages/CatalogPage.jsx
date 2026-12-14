@@ -22,12 +22,15 @@ export default function CatalogPage() {
     favoritesOnly: false
   }));
 
-  // Категория может прийти из ссылки (?category=...) — например, с главной.
+  // Параметры из ссылок: ?category=... (с главной) и ?favorites=1 (из шапки).
   useEffect(() => {
     const fromUrl = searchParams.get('category');
-    if (fromUrl) {
-      setControls((prev) => ({ ...prev, category: fromUrl }));
-    }
+    const favorites = searchParams.get('favorites');
+    setControls((prev) => ({
+      ...prev,
+      category: fromUrl || prev.category,
+      favoritesOnly: favorites === '1' ? true : prev.favoritesOnly
+    }));
   }, [searchParams]);
 
   useEffect(() => {
