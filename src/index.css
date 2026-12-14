@@ -1270,3 +1270,27 @@ a {
 
 /* О нас: воздух и сетка шоурума */
 .about-page-spacer .section { margin-bottom: 48px; }
+
+
+/* Каналы связи (стиль КР-3) */
+.contact-channels { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.contact-channel {
+  display: inline-flex; align-items: center; gap: 10px; padding: 12px 18px;
+  border: 1px solid var(--color-border); border-radius: var(--radius);
+  background-color: var(--color-surface); color: var(--color-text); text-decoration: none; font-weight: 600;
+  transition: border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+.contact-channel:hover { border-color: var(--color-accent); color: var(--color-accent); transform: translateY(-2px); }
+.contact-channel--time { cursor: default; }
+.contact-channel__icon { color: var(--color-muted); flex: none; }
+.contact-channel:hover .contact-channel__icon { color: var(--color-accent); }
+.contact-social-row { display: flex; align-items: center; gap: 6px; }
+.map-frame { border: 1px solid var(--color-border); border-radius: var(--radius); overflow: hidden; }
+.map-frame iframe { display: block; border: 0; }
+
+/* Футер: иконки, соцстрока */
+.footer-links a, .footer-address { display: flex; align-items: center; gap: 8px; }
+.footer-ico { color: var(--color-muted); flex: none; }
+.footer-links a:hover .footer-ico { color: var(--color-accent); }
+.footer-social-row { display: flex; align-items: center; gap: 6px; }
+.footer-social-row__sep { color: var(--color-border); }
