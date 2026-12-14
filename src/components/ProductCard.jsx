@@ -32,6 +32,7 @@ export default function ProductCard({ product, categoryTitle }) {
         width="516"
         height="688"
         loading="lazy"
+        decoding="async"
       />
 
       {product.oldPrice > product.price ? (
