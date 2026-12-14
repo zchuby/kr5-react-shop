@@ -2,7 +2,9 @@
 // Сейчас данные читаются из public/products.json через fetch —
 // при подключении backend достаточно заменить BASE_URL, не трогая компоненты.
 
-const BASE_URL = '/products.json';
+// BASE_URL учитывает base-путь сборки (локально '/', на GitHub Pages — '/kr5-react-shop/'),
+// поэтому fetch работает и в dev, и на деплое без изменений.
+const BASE_URL = import.meta.env.BASE_URL + 'products.json';
 const DELAY_MS = 400;
 
 function delay(ms) {
