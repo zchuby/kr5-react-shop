@@ -187,6 +187,10 @@ a {
   gap: 8px;
 }
 
+.hero-search .button {
+  padding: 11px 18px;
+}
+
 .hero-search input {
   flex: 1;
   padding: 11px 14px;
@@ -799,4 +803,57 @@ a {
     flex-direction: column;
     gap: 0;
   }
+}
+
+/* ===== Подвал ===== */
+.site-footer {
+  margin-top: auto;
+  border-top: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+}
+
+.site-footer__inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+.site-footer__copyright {
+  margin: 0;
+}
+
+.site-footer__note {
+  margin: 0;
+}
+
+.site-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-footer__links a {
+  color: var(--color-muted);
+  text-decoration: none;
+}
+
+.site-footer__links a:hover {
+  color: var(--color-accent);
+}
+
+/* Прижать подвал к низу на коротких страницах */
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
