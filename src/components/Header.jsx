@@ -1,5 +1,7 @@
 // Шапка: слева бренд и меню, справа иконки — тема, избранное, корзина, профиль.
+// На мобильных меню сворачивается в бургер.
 
+import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { useCart } from '../store/CartContext';
 import { useTheme } from '../store/ThemeContext';
@@ -20,6 +22,7 @@ export default function Header() {
   const { theme, toggleTheme } = useTheme();
   const { user } = useUser();
   const { list: compareList, openCompare } = useCompare();
+  const [menuOpen, setMenuOpen] = useState(false);
 
   return (
     <header className="site-header">
@@ -28,13 +31,14 @@ export default function Header() {
           <img className="logo-icon" src={import.meta.env.BASE_URL + 'favicon.svg'} alt="Логотип DECOTA" width="28" height="28" />DECOTA
         </Link>
 
-        <nav aria-label="Основная навигация">
+        <nav id="site-nav" aria-label="Основная навигация" className={menuOpen ? 'site-nav--open' : undefined}>
           <ul className="site-nav">
             {links.map((link) => (
               <li key={link.to}>
                 <NavLink
                   to={link.to}
                   end={link.end}
+                  onClick={() => setMenuOpen(false)}
                   className={({ isActive }) => isActive ? 'site-nav__link site-nav__link--active' : 'site-nav__link'}
                 >
                   {link.title}
@@ -78,6 +82,16 @@ export default function Header() {
           <Link to="/profile" className="header-user" title="Личный кабинет">
             {user ? user.name.split(' ')[0] : 'Войти'}
           </Link>
+          <button
+            type="button"
+            className="site-header__toggle"
+            aria-label="Меню"
+            aria-expanded={menuOpen}
+            aria-controls="site-nav"
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            <span className="visually-hidden">Меню</span>
+          </button>
         </div>
       </div>
     </header>

@@ -1823,3 +1823,98 @@ button.header-cart--compare { cursor: pointer; font: inherit; }
 
 /* Кнопки карточки переносятся на узких экранах */
 .product-card__actions { flex-wrap: wrap; }
+
+/* ===== Бургер-меню (мобильные) ===== */
+.site-header__toggle {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg);
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+.site-header__toggle:hover { border-color: var(--color-accent); }
+
+/* Полоски бургера: верхняя+нижняя через ::before и box-shadow, средняя — ::after */
+.site-header__toggle::before,
+.site-header__toggle::after {
+  content: "";
+  position: absolute;
+  left: 9px;
+  right: 9px;
+  top: 50%;
+  height: 2px;
+  border-radius: 2px;
+  background-color: var(--color-text);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.site-header__toggle::before {
+  transform: translateY(-6px);
+  box-shadow: 0 6px 0 var(--color-text), 0 12px 0 var(--color-text);
+}
+
+.site-header__toggle::after { transform: translateY(0); }
+
+/* Открытое меню — иконка превращается в крестик */
+.site-header__toggle[aria-expanded="true"]::before {
+  transform: translateY(0) rotate(45deg);
+  box-shadow: none;
+}
+
+.site-header__toggle[aria-expanded="true"]::after {
+  transform: translateY(0) rotate(-45deg);
+}
+
+/* Мобильные: меню скрыто, открывается панелью под шапкой */
+@media (max-width: 767px) {
+  .site-header { position: sticky; }
+
+  .site-header nav:not(.site-nav--open) { display: none; }
+
+  .site-header .site-nav--open {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 40;
+    padding: 10px 20px 16px;
+    background-color: var(--color-bg);
+    border-bottom: 1px solid var(--color-border);
+    box-shadow: var(--shadow-md);
+    animation: menuDrop 0.25s ease;
+  }
+
+  .site-nav--open .site-nav {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+  }
+
+  .site-nav--open .site-nav__link {
+    display: block;
+    padding: 12px;
+    border-radius: var(--radius-sm);
+    font-size: 16px;
+  }
+
+  .site-nav--open .site-nav__link:hover,
+  .site-nav--open .site-nav__link--active {
+    background-color: var(--color-surface);
+  }
+}
+
+@keyframes menuDrop {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Десктоп: бургер не нужен */
+@media (min-width: 768px) {
+  .site-header__toggle { display: none; }
+}
