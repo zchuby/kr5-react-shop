@@ -1,4 +1,4 @@
-// Подвал приложения.
+// Подвал: адрес, контакты, время работы.
 
 import { Link } from 'react-router-dom';
 
@@ -6,13 +6,45 @@ export default function Footer() {
   return (
     <footer className="site-footer">
       <div className="site-footer__inner">
-        <p className="site-footer__copyright">&copy; 2026 Фотостудия «Ракурс» — учебный проект.</p>
-        <ul className="site-footer__links">
-          <li><Link to="/catalog">Каталог</Link></li>
-          <li><Link to="/order">Заявка</Link></li>
-          <li><Link to="/cart">Корзина</Link></li>
-        </ul>
-        <p className="site-footer__note">КР №5 · React + Vite · Чубий Зоя Витальевна, ЭФБО-07-25</p>
+        <div className="footer-col footer-col--brand">
+          <p className="footer-brand">DECOTA</p>
+          <p className="footer-tagline">Женская одежда из приятных материалов. Кардиганы, свитеры, платья и топы.</p>
+        </div>
+
+        <div className="footer-col">
+          <h2 className="footer-title">Каталог</h2>
+          <ul className="footer-links">
+            <li><Link to="/catalog">Все товары</Link></li>
+            <li><Link to={{ pathname: '/catalog', search: '?category=cardigans' }}>Кардиганы</Link></li>
+            <li><Link to={{ pathname: '/catalog', search: '?category=dresses' }}>Платья</Link></li>
+            <li><Link to={{ pathname: '/catalog', search: '?category=tops' }}>Топы и корсеты</Link></li>
+          </ul>
+        </div>
+
+        <div className="footer-col">
+          <h2 className="footer-title">Контакты</h2>
+          <address className="footer-address">
+            Москва, Нижний Кисельный пер., 5<br />шоурум DECOTA, 2 этаж
+          </address>
+          <ul className="footer-links">
+            <li><a href="tel:+74951234567">+7 (495) 123-45-67</a></li>
+            <li><a href="mailto:hello@decota.example">hello@decota.example</a></li>
+            <li><a href="#" rel="nofollow">Telegram @decota_shop</a></li>
+          </ul>
+        </div>
+
+        <div className="footer-col">
+          <h2 className="footer-title">Время работы</h2>
+          <ul className="footer-worktime">
+            <li><span>Пн — Пт</span><b>10:00 — 21:00</b></li>
+            <li><span>Суббота</span><b>10:00 — 20:00</b></li>
+            <li><span>Воскресенье</span><b>11:00 — 19:00</b></li>
+          </ul>
+          <p className="footer-note">Онлайн-заказы — круглосуточно</p>
+        </div>
+      </div>
+      <div className="site-footer__bottom">
+        <p>&copy; 2026 DECOTA — учебный проект. Чубий Зоя Витальевна, ЭФБО-07-25.</p>
       </div>
     </footer>
   );

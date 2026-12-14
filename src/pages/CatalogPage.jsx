@@ -1,26 +1,34 @@
-// Страница каталога: загрузка данных, поиск, фильтрация, сортировка.
+// Каталог: загрузка данных, поиск, фильтрация, сортировка, избранное.
 
 import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { getProducts, getBookings, CATEGORIES } from '../api/productsApi';
+import { getProducts, CATEGORIES } from '../api/productsApi';
 import ProductList from '../components/ProductList';
 import CatalogControls from '../components/CatalogControls';
-import { filterByQuery, filterByCategory, sortProducts, isHallFreeAt } from '../utils/productUtils';
+import { useCart } from '../store/CartContext';
+import { filterByQuery, filterByCategory, sortProducts } from '../utils/productUtils';
 
 export default function CatalogPage() {
   const [searchParams] = useSearchParams();
+  const { favorites } = useCart();
   const [products, setProducts] = useState([]);
-  const [bookings, setBookings] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  // Поисковый запрос можно передать через URL (?query=...), например с главной страницы.
+
   const [controls, setControls] = useState(() => ({
-    query: searchParams.get('query') || '',
-    category: 'all',
+    query: '',
+    category: searchParams.get('category') || 'all',
     sort: 'default',
-    date: '',
-    time: ''
+    favoritesOnly: false
   }));
+
+  // Категория может прийти из ссылки (?category=...) — например, с главной.
+  useEffect(() => {
+    const fromUrl = searchParams.get('category');
+    if (fromUrl) {
+      setControls((prev) => ({ ...prev, category: fromUrl }));
+    }
+  }, [searchParams]);
 
   useEffect(() => {
     let cancelled = false;
@@ -29,10 +37,9 @@ export default function CatalogPage() {
       setLoading(true);
       setError(null);
       try {
-        const [data, schedule] = await Promise.all([getProducts(), getBookings().catch(() => [])]);
+        const data = await getProducts();
         if (!cancelled) {
           setProducts(data);
-          setBookings(schedule);
         }
       } catch (loadError) {
         if (!cancelled) {
@@ -49,31 +56,21 @@ export default function CatalogPage() {
     return () => { cancelled = true; };
   }, []);
 
-  // Фильтр доступности активен, когда выбраны И дата, И время.
-  const availabilityOn = Boolean(controls.date && controls.time);
-
   const visible = useMemo(() => {
     let filtered = filterByCategory(filterByQuery(products, controls.query), controls.category);
-    if (availabilityOn) {
-      // Недоступные залы (isAvailable: false) и залы с пересекающейся бронью отсекаются.
-      filtered = filtered.filter(
-        (product) => product.isAvailable && isHallFreeAt(product, bookings, controls.date, controls.time)
-      );
+    if (controls.favoritesOnly) {
+      filtered = filtered.filter((product) => favorites.includes(product.id));
     }
     return sortProducts(filtered, controls.sort);
-  }, [products, bookings, controls, availabilityOn]);
+  }, [products, controls, favorites]);
 
   return (
     <main className="page">
-      <h1>Каталог залов</h1>
-      <p className="page-lead">Цены указаны за час аренды.</p>
+      <h1>Каталог</h1>
+      <p className="page-lead">Женская одежда DECOTA. Цены — с учётом скидки.</p>
 
       <CatalogControls
-        query={controls.query}
-        category={controls.category}
-        sort={controls.sort}
-        date={controls.date}
-        time={controls.time}
+        controls={controls}
         onChange={(patch) => setControls((prev) => ({ ...prev, ...patch }))}
       />
 
@@ -88,12 +85,15 @@ export default function CatalogPage() {
         <>
           <p className="catalog-count" role="status" aria-live="polite">
             {loading
-              ? 'Загружаем залы…'
-              : availabilityOn
-                ? 'Свободны на ' + controls.date + ' в ' + controls.time + ': ' + visible.length
-                : 'Найдено залов: ' + visible.length}
+              ? 'Загружаем каталог…'
+              : (controls.favoritesOnly ? 'В избранном: ' : 'Найдено моделей: ') + visible.length}
           </p>
-          <ProductList products={visible} categories={CATEGORIES} loading={loading} bookings={bookings} slot={availabilityOn ? { date: controls.date, time: controls.time } : null} />
+          <ProductList
+            products={visible}
+            categories={CATEGORIES}
+            loading={loading}
+            emptyNote={controls.favoritesOnly ? 'В избранном пока пусто — жмите ★ на карточках.' : undefined}
+          />
         </>
       )}
     </main>

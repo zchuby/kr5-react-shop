@@ -1,22 +1,41 @@
-// Шапка приложения с навигацией и счётчиком корзины.
+// Шапка: навигация, переключатель темы, счётчик корзины, личный кабинет.
 
 import { Link, NavLink } from 'react-router-dom';
 import { useCart } from '../store/CartContext';
+import { useTheme } from '../store/ThemeContext';
+import { useUser } from '../store/UserContext';
 
 const links = [
   { to: '/', title: 'Главная', end: true },
   { to: '/catalog', title: 'Каталог' },
   { to: '/cart', title: 'Корзина' },
-  { to: '/order', title: 'Заявка' }
+  { to: '/profile', title: 'Кабинет' }
 ];
 
 export default function Header() {
   const { count } = useCart();
+  const { theme, toggleTheme } = useTheme();
+  const { user } = useUser();
 
   return (
     <header className="site-header">
       <div className="site-header__inner">
-        <Link to="/" className="site-header__logo">Ракурс</Link>
+        <Link to="/" className="site-header__logo">DECOTA</Link>
+
+        <div className="site-header__tools">
+          <button
+            type="button"
+            className="theme-toggle"
+            onClick={toggleTheme}
+            aria-label={theme === 'dark' ? 'Включить светлую тему' : 'Включить тёмную тему'}
+          >
+            {theme === 'dark' ? '☀️' : '🌙'}
+          </button>
+          <Link to="/profile" className="header-user" title="Личный кабинет">
+            {user ? user.name.split(' ')[0] : 'Войти'}
+          </Link>
+        </div>
+
         <nav aria-label="Основная навигация">
           <ul className="site-nav">
             {links.map((link) => (

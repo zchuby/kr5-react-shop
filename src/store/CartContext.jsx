@@ -3,9 +3,9 @@
 
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 
-const CART_KEY = 'rakurs-spa-cart';
-const FAVORITES_KEY = 'rakurs-spa-favorites';
-const PROMO_CODE = 'RAKURS10';
+const CART_KEY = 'decota-cart';
+const FAVORITES_KEY = 'decota-favorites';
+const PROMO_CODE = 'DECOTA10';
 const PROMO_DISCOUNT = 0.1;
 
 function readStorage(key) {

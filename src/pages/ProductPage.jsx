@@ -2,8 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { getProductById, getBookings, CATEGORIES } from '../api/productsApi';
-import AvailabilityCalendar from '../components/AvailabilityCalendar';
+import { getProductById, getProducts, CATEGORIES } from '../api/productsApi';
 import { formatPrice } from '../utils/productUtils';
 import { useCart } from '../store/CartContext';
 import { ProductSkeleton } from '../components/ProductList';
@@ -11,7 +10,8 @@ import { ProductSkeleton } from '../components/ProductList';
 export default function ProductPage() {
   const { productId } = useParams();
   const [product, setProduct] = useState(null);
-  const [bookings, setBookings] = useState([]);
+  const [similar, setSimilar] = useState([]);
+  const [size, setSize] = useState('S');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const { addToCart, favorites, toggleFavorite } = useCart();
@@ -23,11 +23,19 @@ export default function ProductPage() {
     setError(null);
     setProduct(null);
 
-    Promise.all([getProductById(productId), getBookings().catch(() => [])])
-      .then(([data, schedule]) => {
-        if (!cancelled) {
-          setProduct(data);
-          setBookings(schedule);
+    getProductById(productId)
+      .then((data) => {
+        if (cancelled) {
+          return;
+        }
+        setProduct(data);
+        if (data) {
+          // Похожие товары той же категории (без текущего).
+          return getProducts().then((all) => {
+            if (!cancelled) {
+              setSimilar(all.filter((p) => p.category === data.category && p.id !== data.id).slice(0, 4));
+            }
+          });
         }
       })
       .catch((loadError) => {
@@ -48,7 +56,7 @@ export default function ProductPage() {
     return (
       <main className="page">
         <div className="product-page product-page--skeleton">
-          <div className="skeleton skeleton--image" />
+          <div className="skeleton skeleton--image skeleton--tall" />
           <div>
             <div className="skeleton skeleton--line" />
             <div className="skeleton skeleton--line skeleton--short" />
@@ -75,7 +83,7 @@ export default function ProductPage() {
       <main className="page">
         <div className="state">
           <h1>Товар не найден</h1>
-          <p>Зала с номером {productId} не существует — возможно, он был удалён.</p>
+          <p>Модели с номером {productId} не существует — возможно, она была удалена.</p>
           <Link className="button" to="/catalog">Вернуться в каталог</Link>
         </div>
       </main>
@@ -90,15 +98,28 @@ export default function ProductPage() {
       <Link className="product-back" to="/catalog">← Назад в каталог</Link>
 
       <div className="product-page">
-        <img className="product-page__image" src={import.meta.env.BASE_URL + product.image} alt={product.title} width="640" height="427" />
+        <img
+          className="product-page__image"
+          src={import.meta.env.BASE_URL + product.image}
+          alt={product.title + ' — ' + product.vendor}
+          width="516"
+          height="688"
+        />
 
         <div className="product-page__info">
-          <p className="product-card__category">{category ? category.title : product.category}</p>
+          <p className="product-card__category">
+            {category ? category.title : product.category} · арт. {product.vendor}
+          </p>
           <h1>{product.title}</h1>
-          <p className="product-page__price">{formatPrice(product.price)}/час</p>
+          <p className="product-page__price">
+            {formatPrice(product.price)}
+            {product.oldPrice > product.price ? (
+              <span className="product-card__old-price"> {formatPrice(product.oldPrice)}</span>
+            ) : null}
+          </p>
 
-          <p className={product.isAvailable ? 'product-card__status product-card__status--in' : 'product-card__status'}>
-            {product.isAvailable ? 'Свободен' : 'Занят'} · рейтинг {product.rating} · {product.area} м²
+          <p className={product.isAvailable ? 'product-card__status product-card__status--in' : 'product-card__status--busy product-card__status'}>
+            {product.isAvailable ? 'В наличии' : 'Нет в наличии'}
           </p>
 
           <p>{product.description}</p>
@@ -106,13 +127,28 @@ export default function ProductPage() {
           <table className="specs">
             <caption>Характеристики</caption>
             <tbody>
-              <tr><th scope="row">Площадь</th><td>{product.area} м²</td></tr>
-              <tr><th scope="row">Локация</th><td>{category ? category.title : product.category}</td></tr>
-              <tr><th scope="row">Рейтинг</th><td>{product.rating}</td></tr>
-              <tr><th scope="row">Статус</th><td>{product.isAvailable ? 'свободен' : 'занят'}</td></tr>
-              <tr><th scope="row">Минимальный заказ</th><td>1 час</td></tr>
+              <tr><th scope="row">Категория</th><td>{category ? category.title : product.category}</td></tr>
+              <tr><th scope="row">Артикул</th><td>{product.vendor}</td></tr>
+              <tr><th scope="row">Размеры</th><td>{product.sizes.join(', ')}</td></tr>
+              <tr><th scope="row">Статус</th><td>{product.isAvailable ? 'в наличии' : 'нет в наличии'}</td></tr>
             </tbody>
           </table>
+
+          <fieldset className="size-picker">
+            <legend>Размер</legend>
+            {product.sizes.map((s) => (
+              <label key={s} className={size === s ? 'size-chip size-chip--active' : 'size-chip'}>
+                <input
+                  type="radio"
+                  name="size"
+                  value={s}
+                  checked={size === s}
+                  onChange={() => setSize(s)}
+                />
+                <span>{s}</span>
+              </label>
+            ))}
+          </fieldset>
 
           <div className="product-card__actions">
             <button
@@ -123,7 +159,7 @@ export default function ProductPage() {
             >
               Добавить в корзину
             </button>
-            <Link className="button button--secondary" to="/order">Оставить заявку</Link>
+            <Link className="button button--secondary" to="/cart">Перейти в корзину</Link>
             <button
               type="button"
               className="button button--secondary"
@@ -136,14 +172,30 @@ export default function ProductPage() {
         </div>
       </div>
 
-      {product.isAvailable ? (
-        <AvailabilityCalendar product={product} bookings={bookings} />
-      ) : (
+      {similar.length > 0 ? (
         <section className="section">
-          <h2>Календарь занятости</h2>
-          <p className="page-lead">Зал временно недоступен для бронирования.</p>
+          <h2>Похожие модели</h2>
+          <div className="product-grid">
+            {similar.map((p) => (
+              <article className="product-card" key={p.id}>
+                <Link className="product-card__overlay" to={'/catalog/' + p.id}>
+                  <span className="visually-hidden">Открыть {p.title}</span>
+                </Link>
+                <img
+                  className="product-card__image"
+                  src={import.meta.env.BASE_URL + p.thumb}
+                  alt={p.title}
+                  width="516"
+                  height="688"
+                  loading="lazy"
+                />
+                <p className="product-card__title">{p.title}</p>
+                <p className="product-card__price">{formatPrice(p.price)}</p>
+              </article>
+            ))}
+          </div>
         </section>
-      )}
+      ) : null}
     </main>
   );
 }

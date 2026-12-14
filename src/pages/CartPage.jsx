@@ -1,4 +1,4 @@
-// Корзина: часы, сумма, промокод, избранное (самостоятельные доработки КР №5).
+// Корзина: состав, ±количество, промокод, сумма, переход к оформлению.
 
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -26,26 +26,36 @@ export default function CartPage() {
   return (
     <main className="page">
       <h1>Корзина</h1>
-      <p className="page-lead">Количество часов можно менять прямо в корзине.</p>
+      <p className="page-lead">Проверьте состав заказа — количество можно менять на месте.</p>
 
       {rows.length === 0 ? (
         <div className="catalog-empty">
           <h3>Корзина пуста</h3>
-          <p>Выберите зал в каталоге и нажмите «В корзину».</p>
+          <p>Выберите одежду в каталоге и нажмите «В корзину».</p>
           <Link className="button" to="/catalog">Перейти в каталог</Link>
         </div>
       ) : (
         <>
           {rows.map((row) => (
             <div className="cart-item" key={row.id}>
-              <h3 className="cart-item__title">{row.product.title}</h3>
-              <p className="cart-item__price">
-                {formatPrice(row.product.price)}/час × {row.quantity} ч = {formatPrice(row.product.price * row.quantity)}
-              </p>
-              <div className="cart-item__controls">
-                <button type="button" className="button button--secondary" onClick={() => cart.setQuantity(row.id, row.quantity - 1)}>−1 час</button>
-                <button type="button" className="button button--secondary" onClick={() => cart.setQuantity(row.id, row.quantity + 1)}>+1 час</button>
-                <button type="button" className="button" onClick={() => cart.removeFromCart(row.id)}>Убрать</button>
+              <img
+                className="cart-item__image"
+                src={import.meta.env.BASE_URL + row.product.thumb}
+                alt={row.product.title}
+                width="96"
+                height="128"
+              />
+              <div className="cart-item__info">
+                <h3 className="cart-item__title">{row.product.title}</h3>
+                <p className="cart-item__vendor">арт. {row.product.vendor}</p>
+                <p className="cart-item__price">
+                  {formatPrice(row.product.price)} × {row.quantity} шт = {formatPrice(row.product.price * row.quantity)}
+                </p>
+                <div className="cart-item__controls">
+                  <button type="button" className="button button--secondary" onClick={() => cart.setQuantity(row.id, row.quantity - 1)}>−</button>
+                  <button type="button" className="button button--secondary" onClick={() => cart.setQuantity(row.id, row.quantity + 1)}>+</button>
+                  <button type="button" className="button" onClick={() => cart.removeFromCart(row.id)}>Удалить</button>
+                </div>
               </div>
             </div>
           ))}
@@ -76,28 +86,11 @@ export default function CartPage() {
           </p>
 
           <div className="order-form__actions">
-            <Link className="button" to="/order">Перейти к заявке</Link>
+            <Link className="button" to="/order">Оформить заказ</Link>
             <button type="button" className="button button--secondary" onClick={cart.clearCart}>Очистить корзину</button>
           </div>
         </>
       )}
-
-      {cart.favorites.length > 0 ? (
-        <section className="section">
-          <h2>Избранное</h2>
-          <ul className="favorites-list">
-            {cart.favorites.map((id) => {
-              const product = products.find((p) => p.id === id);
-              return product ? (
-                <li key={id}>
-                  <Link to={'/catalog/' + id}>{product.title}</Link>
-                  <button type="button" className="link-button" onClick={() => cart.toggleFavorite(id)}>убрать</button>
-                </li>
-              ) : null;
-            })}
-          </ul>
-        </section>
-      ) : null}
     </main>
   );
 }

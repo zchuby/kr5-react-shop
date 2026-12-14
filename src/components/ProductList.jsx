@@ -13,11 +13,11 @@ export function ProductSkeleton() {
   );
 }
 
-export default function ProductList({ products, categories, loading, bookings, slot }) {
+export default function ProductList({ products, categories, loading, emptyNote }) {
   if (loading) {
     return (
       <div className="product-grid">
-        {[1, 2, 3, 4, 5, 6].map((n) => <ProductSkeleton key={n} />)}
+        {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => <ProductSkeleton key={n} />)}
       </div>
     );
   }
@@ -26,7 +26,7 @@ export default function ProductList({ products, categories, loading, bookings, s
     return (
       <div className="catalog-empty">
         <h3>Ничего не нашлось</h3>
-        <p>По вашему запросу залов нет. Измените название, выберите другую локацию или сбросьте фильтры.</p>
+        <p>{emptyNote || 'По вашему запросу товаров нет. Измените запрос или сбросьте фильтры.'}</p>
       </div>
     );
   }
@@ -38,8 +38,6 @@ export default function ProductList({ products, categories, loading, bookings, s
           key={product.id}
           product={product}
           categoryTitle={categoryTitle(categories, product.category)}
-          bookings={bookings}
-          slot={slot}
         />
       ))}
     </div>
