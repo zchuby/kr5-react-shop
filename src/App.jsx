@@ -11,6 +11,7 @@ import { CompareProvider } from './store/CompareContext';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import ChatWidget from './components/ChatWidget';
+import ToTopButton from './components/ToTopButton';
 import CompareBar from './components/CompareBar';
 
 const HomePage = lazy(() => import('./pages/HomePage'));
@@ -65,6 +66,7 @@ export default function App() {
                 <Footer />
                 <CompareBar />
                 <ChatWidget />
+                <ToTopButton />
               </BrowserRouter>
             </UserProvider>
           </CompareProvider>

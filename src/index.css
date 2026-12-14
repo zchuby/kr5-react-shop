@@ -1434,9 +1434,10 @@ button.header-cart--compare { cursor: pointer; font: inherit; }
 
 /* Чат с консультантом */
 .chat-toggle {
+  /* выше кнопки «Наверх», чтобы не наслаивались */
   position: fixed;
   right: 20px;
-  bottom: 20px;
+  bottom: 84px;
   z-index: 50;
   width: 52px;
   height: 52px;
@@ -1454,7 +1455,7 @@ button.header-cart--compare { cursor: pointer; font: inherit; }
 .chat-window {
   position: fixed;
   right: 20px;
-  bottom: 84px;
+  bottom: 152px;
   z-index: 50;
   width: min(92vw - 40px, 320px);
   display: flex;
@@ -1735,4 +1736,27 @@ button.header-cart--compare { cursor: pointer; font: inherit; }
 
 @media (max-width: 640px) {
   .blog-list { grid-template-columns: 1fr; }
+}
+
+
+/* Кнопка «Наверх» */
+.to-top {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 40;
+  padding: 10px 14px;
+  color: var(--color-accent-contrast);
+  background-color: var(--color-accent);
+  border: none;
+  border-radius: var(--radius-sm);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: var(--shadow-md);
+  animation: notifyIn 0.25s ease;
+}
+
+.to-top:hover {
+  opacity: 0.9;
 }
